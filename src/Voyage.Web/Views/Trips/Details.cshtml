@@ -2,6 +2,10 @@
 
 @{
     ViewData["Title"] = Model.Title;
+
+    bool showWeather = Model.Status != TripStatus.Completed
+        && Model.Destinations.Any()
+        && Model.StartDate.Date <= DateTime.Today.AddDays(WeatherConstants.MaxForecastDays - 1);
 }
 
 <div class="v-cover">
@@ -21,16 +25,37 @@
             @Model.EndDate.ToString("dd MMM yyyy")
         </div>
 
-        <span class="v-badge">
-            <i class="bi bi-clock"></i>
-            @Model.DaysCount days
-        </span>
+        <div class="v-cover-badges">
+            <span class="v-badge">
+                <i class="bi bi-clock"></i>
+                @Model.DaysCount days
+            </span>
+
+            <span class="v-badge v-badge-countdown v-badge-countdown-@Model.Status.ToString().ToLower()">
+                @if (Model.Status == TripStatus.Upcoming)
+                {
+                    <i class="bi bi-hourglass-split"></i>
+                    <strong>@Model.DaysUntilStart</strong>
+                    @(Model.DaysUntilStart == 1 ? "day to go" : "days to go")
+                }
+                else if (Model.Status == TripStatus.Ongoing)
+                {
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <span>Day <strong>@Model.CurrentDay</strong> of @Model.DaysCount</span>
+                }
+                else
+                {
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Ended <strong>@Model.DaysSinceEnd</strong> @(Model.DaysSinceEnd == 1 ? "day ago" : "days ago")</span>
+                }
+            </span>
+        </div>
     </div>
 </div>
 
-<div class="row g-4 mt-2">
-    <div class="col-lg-8">
-        <div class="v-panel mb-4">
+<div class="row g-4">
+    <div class="col-lg-8 v-trip-stack">
+        <div class="v-panel">
             <h2 class="v-panel-title">About this trip</h2>
 
             @if (string.IsNullOrWhiteSpace(Model.Description))
@@ -69,10 +94,9 @@
             }
         </div>
 
-        @if (Model.Status != TripStatus.Completed && Model.Destinations.Any())
+        @if (showWeather)
         {
-            <div class="mt-4"
-                 data-weather-target="trip"
+            <div data-weather-target="trip"
                  data-weather-url="@Url.Action("Weather", new { id = Model.Id })">
                 <div class="v-panel">
                     <p class="v-muted mb-0">
@@ -82,7 +106,7 @@
             </div>
         }
 
-        <div class="v-panel mt-4">
+        <div class="v-panel v-trip-expenses">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="v-panel-title mb-0">Expenses</h2>
                 <a class="btn btn-accent btn-sm"
@@ -95,7 +119,10 @@
 
             @if (!Model.Expenses.Any())
             {
-                <p class="v-muted mb-0">No expenses yet. Add your first one to track the budget.</p>
+                <div class="v-trip-expenses-empty">
+                    <i class="bi bi-receipt"></i>
+                    <p class="mb-0">No expenses yet. Add your first one to track the budget.</p>
+                </div>
             }
             else
             {
@@ -141,230 +168,152 @@
         </div>
     </div>
 
-    <div class="col-lg-4">
-        <div class="v-countdown v-countdown-@Model.Status.ToString().ToLower()">
-            @if (Model.Status == TripStatus.Upcoming)
-            {
-                <i class="bi bi-hourglass-split v-countdown-icon"></i>
-                <span class="v-countdown-number">@Model.DaysUntilStart</span>
-                <span class="v-countdown-label">@(Model.DaysUntilStart == 1 ? "day to go" : "days to go")</span>
-            }
-            else if (Model.Status == TripStatus.Ongoing)
-            {
-                <i class="bi bi-geo-alt-fill v-countdown-icon"></i>
-                <span class="v-countdown-number">@Model.CurrentDay</span>
-                <span class="v-countdown-label">of @Model.DaysCount days</span>
-            }
-            else
-            {
-                <i class="bi bi-check2-circle v-countdown-icon"></i>
-                <span class="v-countdown-number">@Model.DaysSinceEnd</span>
-                <span class="v-countdown-label">@(Model.DaysSinceEnd == 1 ? "day ago" : "days ago")</span>
-            }
-        </div>
+    <div class="col-lg-4 v-trip-stack">
+        <div class="v-panel v-trip-sidebar">
+            <div class="v-trip-sidebar-section">
+                <h2 class="v-panel-title">Budget</h2>
 
-        <div class="v-panel mb-4">
-            <h2 class="v-panel-title">Budget</h2>
-
-            <div class="d-flex justify-content-between mb-2">
-                <span class="v-muted">Total</span>
-                <strong>@Model.Budget.ToString("0.00") €</strong>
-            </div>
-
-            <div class="d-flex justify-content-between mb-2">
-                <span class="v-muted">Spent</span>
-                <strong>@Model.TotalSpent.ToString("0.00") €</strong>
-            </div>
-
-            <div class="d-flex justify-content-between mb-3">
-                <span class="v-muted">Remaining</span>
-                <strong class="@(Model.RemainingBudget < 0 ? "text-danger" : "")">
-                    @Model.RemainingBudget.ToString("0.00") €
-                </strong>
-            </div>
-
-            @{
-                bool budgetWarning = Model.RemainingBudget >= 0
-                    && Model.SpentPercent >= TripValidationConstants.BudgetWarningPercent;
-            }
-            <div class="v-budget-bar mb-2">
-                <div class="v-budget-bar-fill @(Model.RemainingBudget < 0 ? "v-budget-bar-over" : budgetWarning ? "v-budget-bar-warning" : "")"
-                     style="width: @Model.SpentPercent%"></div>
-            </div>
-            @if (Model.RemainingBudget < 0)
-            {
-                <div class="v-budget-bar-label text-danger">
-                    <i class="bi bi-exclamation-circle"></i>
-                    Over budget by @((-Model.RemainingBudget).ToString("0.00")) €
-                </div>
-            }
-            else if (budgetWarning)
-            {
-                <div class="v-budget-bar-label v-budget-warning-text">
-                    <i class="bi bi-exclamation-triangle"></i>
-                    @Model.SpentPercent% of the budget used. Almost at the limit.
-                </div>
-            }
-            else
-            {
-                <div class="v-budget-bar-label">@Model.SpentPercent% of the budget used</div>
-            }
-
-            <div class="d-flex justify-content-between mt-3 pt-3 border-top">
-                <span class="v-muted">Per day</span>
-                <strong>@Model.BudgetPerDay.ToString("0.00") €</strong>
-            </div>
-        </div>
-
-        <div class="v-panel mb-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="v-panel-title mb-0">Packing Progress</h2>
-                <span class="v-badge v-badge-teal">
-                    @Model.PackingProgress.Percent%
-                </span>
-            </div>
-
-            @if (Model.Status == TripStatus.Upcoming
-                && Model.DaysUntilStart <= PackingItemValidationConstants.ReminderDaysBeforeStart
-                && !Model.PackingProgress.IsComplete)
-            {
-                <div class="v-packing-due mb-3">
-                    <i class="bi bi-alarm"></i>
-                    Departure in @Model.DaysUntilStart @(Model.DaysUntilStart == 1 ? "day" : "days"). Time to pack!
-                </div>
-            }
-
-            <div class="d-flex justify-content-between mb-2">
-                <span class="v-muted">Packed items</span>
-                <strong>
-                    @Model.PackingProgress.Packed / @Model.PackingProgress.Total
-                </strong>
-            </div>
-
-            <div class="v-budget-bar mb-2">
-                <div class="v-budget-bar-fill"
-                     style="width: @Model.PackingProgress.Percent%"></div>
-            </div>
-
-            @if (Model.PackingProgress.Total == 0)
-            {
-                <p class="v-muted mb-0">
-                    Your packing list is empty. Add items to start tracking your progress.
-                </p>
-            }
-            else if (Model.PackingProgress.IsComplete)
-            {
-                <p class="text-success mb-0">
-                    <i class="bi bi-check-circle-fill"></i>
-                    Everything is packed. You're ready to go!
-                </p>
-            }
-            else
-            {
-                <p class="v-muted mb-0">
-                    @(
-                        Model.PackingProgress.Total - Model.PackingProgress.Packed
-                    ) item(s) left to pack.
-                </p>
-            }
-
-            <a class="btn btn-outline-navy btn-sm w-100 mt-3"
-               asp-controller="Packing"
-               asp-action="Index"
-               asp-route-tripId="@Model.Id">
-                <i class="bi bi-suitcase"></i>
-                Open Packing List
-            </a>
-        </div>
-
-        <div id="share" class="v-panel mb-4">
-            <h2 class="v-panel-title">Share this trip</h2>
-
-            @if (Model.ShareToken == null)
-            {
-                <p class="v-muted">
-                    Create a read-only link for friends and family. They will see the dates,
-                    destinations and travel costs, but cannot change anything.
-                </p>
-
-                <form method="post" asp-action="Share" asp-route-id="@Model.Id">
-                    <button type="submit" class="btn btn-outline-navy btn-sm w-100">
-                        <i class="bi bi-link-45deg"></i> Create share link
-                    </button>
-                </form>
-            }
-            else
-            {
-                string shareUrl = Url.Action(
-                    "Index",
-                    "SharedTrips",
-                    new { token = Model.ShareToken },
-                    Context.Request.Scheme)!;
-
-                <p class="v-muted small mb-2">Anyone with this link can view the trip.</p>
-
-                <div class="input-group input-group-sm mb-2">
-                    <input type="text"
-                           id="share-link"
-                           class="form-control"
-                           value="@shareUrl"
-                           readonly
-                           aria-label="Share link" />
-                    <button type="button" class="btn btn-navy" data-copy-target="#share-link">
-                        <i class="bi bi-clipboard"></i> Copy
-                    </button>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="v-muted">Total</span>
+                    <strong>@Model.Budget.ToString("0.00") €</strong>
                 </div>
 
-                <a class="small" href="@shareUrl" target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Open the shared page
-                </a>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="v-muted">Spent</span>
+                    <strong>@Model.TotalSpent.ToString("0.00") €</strong>
+                </div>
 
-                <div class="d-flex gap-2 mt-3">
-                    <form method="post" asp-action="RegenerateShareLink" asp-route-id="@Model.Id" class="flex-fill">
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="v-muted">Remaining</span>
+                    <strong class="@(Model.RemainingBudget < 0 ? "text-danger" : "")">
+                        @Model.RemainingBudget.ToString("0.00") €
+                    </strong>
+                </div>
+
+                @{
+                    bool budgetWarning = Model.RemainingBudget >= 0
+                        && Model.SpentPercent >= TripValidationConstants.BudgetWarningPercent;
+                }
+                <div class="v-budget-bar mb-2">
+                    <div class="v-budget-bar-fill @(Model.RemainingBudget < 0 ? "v-budget-bar-over" : budgetWarning ? "v-budget-bar-warning" : "")"
+                         style="width: @Model.SpentPercent%"></div>
+                </div>
+                @if (Model.RemainingBudget < 0)
+                {
+                    <div class="v-budget-bar-label text-danger">
+                        <i class="bi bi-exclamation-circle"></i>
+                        Over budget by @((-Model.RemainingBudget).ToString("0.00")) €
+                    </div>
+                }
+                else if (budgetWarning)
+                {
+                    <div class="v-budget-bar-label v-budget-warning-text">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        @Model.SpentPercent% of the budget used. Almost at the limit.
+                    </div>
+                }
+                else
+                {
+                    <div class="v-budget-bar-label">@Model.SpentPercent% of the budget used</div>
+                }
+
+                <div class="d-flex justify-content-between mt-3">
+                    <span class="v-muted">Per day</span>
+                    <strong>@Model.BudgetPerDay.ToString("0.00") €</strong>
+                </div>
+            </div>
+
+            <partial name="_TripPackingPanel" model="Model" />
+
+            <div id="share" class="v-trip-sidebar-section">
+                <h2 class="v-panel-title">Share this trip</h2>
+
+                @if (Model.ShareToken == null)
+                {
+                    <p class="v-muted">
+                        Create a read-only link for friends and family. They will see the dates,
+                        destinations and travel costs, but cannot change anything.
+                    </p>
+
+                    <form method="post" asp-action="Share" asp-route-id="@Model.Id">
                         <button type="submit" class="btn btn-outline-navy btn-sm w-100">
-                            <i class="bi bi-arrow-repeat"></i> New link
+                            <i class="bi bi-link-45deg"></i> Create share link
                         </button>
                     </form>
-                    <form method="post" asp-action="StopSharing" asp-route-id="@Model.Id" class="flex-fill">
-                        <button type="submit" class="btn btn-outline-danger btn-sm w-100">
-                            <i class="bi bi-x-circle"></i> Stop sharing
+                }
+                else
+                {
+                    string shareUrl = Url.Action(
+                        "Index",
+                        "SharedTrips",
+                        new { token = Model.ShareToken },
+                        Context.Request.Scheme)!;
+
+                    <p class="v-muted small mb-2">Anyone with this link can view the trip.</p>
+
+                    <div class="input-group input-group-sm mb-2">
+                        <input type="text"
+                               id="share-link"
+                               class="form-control"
+                               value="@shareUrl"
+                               readonly
+                               aria-label="Share link" />
+                        <button type="button" class="btn btn-navy" data-copy-target="#share-link">
+                            <i class="bi bi-clipboard"></i> Copy
                         </button>
-                    </form>
+                    </div>
+
+                    <a class="small" href="@shareUrl" target="_blank" rel="noopener">
+                        <i class="bi bi-box-arrow-up-right"></i> Open the shared page
+                    </a>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <form method="post" asp-action="RegenerateShareLink" asp-route-id="@Model.Id" class="flex-fill">
+                            <button type="submit" class="btn btn-outline-navy btn-sm w-100">
+                                <i class="bi bi-arrow-repeat"></i> New link
+                            </button>
+                        </form>
+                        <form method="post" asp-action="StopSharing" asp-route-id="@Model.Id" class="flex-fill">
+                            <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                                <i class="bi bi-x-circle"></i> Stop sharing
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+
+            <div class="v-trip-sidebar-section">
+                <h2 class="v-panel-title">Actions</h2>
+
+                <div class="v-actions">
+                    <a class="btn btn-accent"
+                       asp-controller="Packing"
+                       asp-action="Index"
+                       asp-route-tripId="@Model.Id">
+                        <i class="bi bi-suitcase"></i>
+                        Packing List
+                    </a>
+
+                    <a class="btn btn-navy"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id">
+                        <i class="bi bi-pencil"></i>
+                        Edit
+                    </a>
+
+                    <a class="btn btn-outline-danger"
+                       asp-action="Delete"
+                       asp-route-id="@Model.Id">
+                        <i class="bi bi-trash"></i>
+                        Delete
+                    </a>
+
+                    <a class="btn btn-outline-navy"
+                       asp-action="Index">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to my trips
+                    </a>
                 </div>
-            }
-        </div>
-
-        <div class="v-panel">
-            <h2 class="v-panel-title">Actions</h2>
-
-            <div class="v-actions">
-                <a class="btn btn-accent"
-                   asp-controller="Packing"
-                   asp-action="Index"
-                   asp-route-tripId="@Model.Id">
-                    <i class="bi bi-suitcase"></i>
-                    Packing List
-                </a>
-
-                <a class="btn btn-navy"
-                   asp-action="Edit"
-                   asp-route-id="@Model.Id">
-                    <i class="bi bi-pencil"></i>
-                    Edit
-                </a>
-
-                <a class="btn btn-outline-danger"
-                   asp-action="Delete"
-                   asp-route-id="@Model.Id">
-                    <i class="bi bi-trash"></i>
-                    Delete
-                </a>
-
-                <a class="btn btn-outline-navy"
-                   asp-action="Index">
-                    <i class="bi bi-arrow-left"></i>
-                    Back to my trips
-                </a>
             </div>
         </div>
     </div>

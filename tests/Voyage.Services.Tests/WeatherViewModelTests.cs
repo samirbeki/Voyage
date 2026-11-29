@@ -42,23 +42,36 @@ namespace Voyage.Services.Tests
         }
 
         [Fact]
-        public void Range_ColdestDay_StartsAtZero()
+        public void Range_WidthFollowsTheDailyDifference()
         {
-            var coldest = Day(10, 20);
-            var model = CreateModel(coldest, Day(15, 30));
+            var narrow = Day(10, 20);
+            var wide = Day(15, 30);
+            var model = CreateModel(narrow, wide);
 
-            Assert.Equal(0, model.RangeStart(coldest));
-            Assert.Equal(50, model.RangeWidth(coldest));
+            Assert.Equal(50, model.RangeWidth(narrow));
+            Assert.Equal(75, model.RangeWidth(wide));
         }
 
         [Fact]
-        public void Range_WarmestDay_EndsAtHundred()
+        public void Range_IsCenteredInTheBar()
         {
-            var warmest = Day(15, 30);
-            var model = CreateModel(Day(10, 20), warmest);
+            var narrow = Day(10, 20);
+            var wide = Day(15, 30);
+            var model = CreateModel(narrow, wide);
 
-            Assert.Equal(25, model.RangeStart(warmest));
-            Assert.Equal(75, model.RangeWidth(warmest));
+            Assert.Equal(25, model.RangeStart(narrow));
+            Assert.Equal(12.5, model.RangeStart(wide));
+        }
+
+        [Fact]
+        public void Range_DaysWithTheSameDifference_LineUp()
+        {
+            var cold = Day(0, 5);
+            var warm = Day(20, 25);
+            var model = CreateModel(cold, warm);
+
+            Assert.Equal(model.RangeStart(cold), model.RangeStart(warm));
+            Assert.Equal(model.RangeWidth(cold), model.RangeWidth(warm));
         }
 
         [Fact]
@@ -73,10 +86,11 @@ namespace Voyage.Services.Tests
         [Fact]
         public void Range_NeverGoesPastTheEnd()
         {
-            var warmest = Day(29.9, 30);
-            var model = CreateModel(Day(10, 20), warmest);
+            var widest = Day(10, 30);
+            var model = CreateModel(Day(15, 20), widest);
 
-            Assert.True(model.RangeStart(warmest) + model.RangeWidth(warmest) <= 100);
+            Assert.Equal(0, model.RangeStart(widest));
+            Assert.Equal(100, model.RangeWidth(widest));
         }
 
         [Fact]
@@ -85,7 +99,7 @@ namespace Voyage.Services.Tests
             var day = Day(15, 15);
             var model = CreateModel(day);
 
-            Assert.Equal(0, model.RangeStart(day));
+            Assert.Equal(46, model.RangeStart(day));
             Assert.Equal(8, model.RangeWidth(day));
         }
 

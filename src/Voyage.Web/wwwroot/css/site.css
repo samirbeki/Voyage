@@ -1232,52 +1232,33 @@ a.v-category-count:hover .bi-arrow-right {
 
 /* ---------- Trip countdown ---------- */
 
-.v-countdown {
-    border-radius: var(--voyage-radius);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-    box-shadow: var(--voyage-shadow);
+.v-cover-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
 }
 
-.v-countdown-upcoming {
-    background: var(--voyage-navy);
-    color: #fff;
+.v-cover-badges .v-badge {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.95rem;
 }
 
-.v-countdown-ongoing {
+.v-badge-countdown {
     background: var(--voyage-accent);
     color: var(--voyage-navy);
+    box-shadow: 0 4px 14px rgba(11, 31, 58, 0.25);
 }
 
-.v-countdown-completed {
-    background: var(--voyage-surface);
+.v-badge-countdown strong {
+    font-size: 1.05rem;
+}
+
+.v-badge-countdown-completed {
+    background: rgba(255, 255, 255, 0.92);
     color: var(--voyage-muted);
-}
-
-.v-countdown-icon {
-    font-size: 1.4rem;
-    opacity: 0.8;
-}
-
-.v-countdown-number {
-    display: block;
-    font-family: var(--voyage-font-display);
-    font-size: 3rem;
-    font-weight: 700;
-    line-height: 1.1;
-    margin: 0.25rem 0;
-}
-
-.v-countdown-upcoming .v-countdown-number {
-    color: var(--voyage-accent);
-}
-
-.v-countdown-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    box-shadow: none;
 }
 
 /* ---------- Primary action (Plan a trip here) ---------- */
@@ -2704,10 +2685,87 @@ a.v-category-count:hover .bi-arrow-right {
 
 /* ---------- Trip weather ---------- */
 
-.v-trip-weather + .v-trip-weather {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px dashed var(--voyage-border);
+.v-trip-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.v-trip-stack .v-panel {
+    margin-bottom: 0;
+}
+
+.v-trip-stack > :last-child {
+    flex-grow: 1;
+}
+
+.v-trip-stack > .v-trip-sidebar {
+    flex-grow: 0;
+}
+
+.v-trip-sidebar-section + .v-trip-sidebar-section {
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--voyage-border);
+}
+
+.v-trip-expenses {
+    display: flex;
+    flex-direction: column;
+}
+
+.v-trip-expenses-empty {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 8rem;
+    text-align: center;
+    color: var(--voyage-muted);
+}
+
+.v-trip-expenses-empty i {
+    font-size: 2rem;
+    color: var(--voyage-accent);
+}
+
+.v-trip-weather-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.v-weather-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.v-weather-tab {
+    border: 1px solid var(--voyage-border);
+    background: #fff;
+    color: var(--voyage-muted);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.v-weather-tab:hover {
+    color: var(--voyage-navy);
+    border-color: var(--voyage-navy);
+}
+
+.v-weather-tab.active {
+    background: var(--voyage-navy);
+    border-color: var(--voyage-navy);
+    color: #fff;
 }
 
 .v-trip-weather-place {
@@ -2720,11 +2778,15 @@ a.v-category-count:hover .bi-arrow-right {
     color: var(--voyage-navy);
 }
 
+.v-main .v-trip-weather-place {
+    font-family: var(--voyage-font);
+}
+
 .v-trip-weather .v-weather-forecast {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 6.5rem;
-    justify-content: start;
+    grid-auto-columns: minmax(7.5rem, 11rem);
+    justify-content: safe center;
     overflow-x: auto;
     padding: 0.35rem 0.1rem 0.75rem;
     scroll-snap-type: x proximity;

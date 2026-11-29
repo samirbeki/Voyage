@@ -22,14 +22,10 @@
         public double ForecastMax => Days.Any() ? Days.Max(d => d.MaxTemperature) : 0;
 
         public double RangeStart(WeatherDayViewModel day)
-            => Math.Min(ToPercent(day.MinTemperature - ForecastMin), 100 - MinRangeWidth);
+            => Math.Round((100 - RangeWidth(day)) / 2, 1);
 
         public double RangeWidth(WeatherDayViewModel day)
-        {
-            var width = Math.Max(ToPercent(day.MaxTemperature - day.MinTemperature), MinRangeWidth);
-
-            return Math.Min(width, 100 - RangeStart(day));
-        }
+            => Math.Min(Math.Max(ToPercent(day.MaxTemperature - day.MinTemperature), MinRangeWidth), 100);
 
         public WeatherViewModel FirstDays(int count)
             => WithDays(Days.Take(count));
