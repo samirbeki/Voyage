@@ -119,6 +119,7 @@ namespace Voyage.Services
 
             return new SharedTripViewModel
             {
+                ShareToken = token,
                 Title = trip.Title,
                 Description = trip.Description,
                 OwnerName = atIndex > 0 ? trip.OwnerName[..atIndex] : trip.OwnerName,

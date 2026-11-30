@@ -14,17 +14,20 @@ namespace Voyage.Web.Controllers
         private readonly IPackingService packingService;
         private readonly ITripSharingService tripSharingService;
         private readonly ITripWeatherService tripWeatherService;
+        private readonly ITripTemplateService tripTemplateService;
 
         public TripsController(
             ITripService tripService,
             IPackingService packingService,
             ITripSharingService tripSharingService,
-            ITripWeatherService tripWeatherService)
+            ITripWeatherService tripWeatherService,
+            ITripTemplateService tripTemplateService)
         {
             this.tripService = tripService;
             this.packingService = packingService;
             this.tripSharingService = tripSharingService;
             this.tripWeatherService = tripWeatherService;
+            this.tripTemplateService = tripTemplateService;
         }
 
         public async Task<IActionResult> Index()
@@ -89,11 +92,42 @@ namespace Voyage.Web.Controllers
                 return View(model);
             }
 
-            var tripId = await tripService.CreateAsync(model, GetUserId());
+            var userId = GetUserId();
+            var tripId = await tripService.CreateAsync(model, userId);
+            var message = SuccessMessages.TripCreated;
 
-            TempData[TempDataKeys.SuccessMessage] = SuccessMessages.TripCreated;
+            if (model.TemplateTripId.HasValue)
+            {
+                var copiedItems = await tripTemplateService.CopyPackingListAsync(
+                    model.TemplateTripId.Value,
+                    tripId,
+                    userId);
+
+                if (copiedItems > 0)
+                {
+                    message = string.Format(SuccessMessages.TripCreatedWithPacking, copiedItems);
+                }
+            }
+
+            TempData[TempDataKeys.SuccessMessage] = message;
 
             return RedirectToAction(nameof(Details), new { id = tripId });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Copy(int id)
+        {
+            var model = await tripTemplateService.GetFromTripAsync(id, GetUserId());
+
+            return await TemplateFormAsync(model);
+        }
+
+        [HttpGet("/share/{token:guid}/use")]
+        public async Task<IActionResult> CopyShared(Guid token)
+        {
+            var model = await tripTemplateService.GetFromSharedAsync(token);
+
+            return await TemplateFormAsync(model);
         }
 
         [HttpGet]
@@ -275,6 +309,19 @@ namespace Voyage.Web.Controllers
             TempData[TempDataKeys.SuccessMessage] = SuccessMessages.TripSharingStopped;
 
             return RedirectToAction(nameof(Details), null, new { id }, "share");
+        }
+
+        private async Task<IActionResult> TemplateFormAsync(TripFormViewModel? model)
+        {
+            if (model == null)
+            {
+                return NotFound();
+            }
+
+            model.AvailableDestinations =
+                await tripService.GetDestinationOptionsAsync();
+
+            return View(nameof(Create), model);
         }
     }
 }

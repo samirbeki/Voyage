@@ -185,6 +185,7 @@ namespace Voyage.Services.Tests
             var result = await service.GetSharedAsync(token!.Value);
 
             Assert.NotNull(result);
+            Assert.Equal(token, result.ShareToken);
             Assert.Equal("Summer in Italy", result.Title);
             Assert.Equal("A week of food, history and long walks.", result.Description);
             Assert.Equal("maria", result.OwnerName);

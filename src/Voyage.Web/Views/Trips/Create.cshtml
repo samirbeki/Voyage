@@ -1,7 +1,7 @@
 ﻿@model Voyage.Web.ViewModels.Trips.TripFormViewModel
 
 @{
-    ViewData["Title"] = "New trip";
+    ViewData["Title"] = Model.TemplateTitle == null ? "New trip" : "Plan a trip like this";
 
     var budgetRangeMessage = string.Format(
         ErrorMessages.TripBudgetRange,
@@ -10,11 +10,28 @@
 }
 
 <div class="v-form-card">
-    <h1 class="v-page-title mb-1">Plan a new trip</h1>
-    <p class="v-page-subtitle mb-4">Set the dates, the budget and choose where you are going.</p>
+    @if (Model.TemplateTitle == null)
+    {
+        <h1 class="v-page-title mb-1">Plan a new trip</h1>
+        <p class="v-page-subtitle mb-4">Set the dates, the budget and choose where you are going.</p>
+    }
+    else
+    {
+        <h1 class="v-page-title mb-1">Plan a trip like this one</h1>
+        <p class="v-page-subtitle mb-4">
+            Based on <strong>@Model.TemplateTitle</strong>. Pick your dates and change anything you like.
+            @if (Model.TemplateTripId.HasValue)
+            {
+                <span>The packing list will be copied too.</span>
+            }
+        </p>
+    }
 
     <form method="post" asp-action="Create">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <input type="hidden" asp-for="TemplateTripId" />
+        <input type="hidden" asp-for="TemplateTitle" />
 
         <div class="mb-3">
             <label class="form-label" asp-for="Title"></label>

@@ -96,10 +96,13 @@
         <div class="v-panel">
             <h2 class="v-panel-title">Plan your own trip</h2>
             <p class="v-muted">
-                VOYAGE helps you plan trips, track your budget and pack without forgetting anything.
+                Like this trip? Use it as a starting point and pick your own dates.
             </p>
             <div class="v-actions">
-                <a class="btn btn-accent" asp-controller="Destinations" asp-action="Index">
+                <a class="btn btn-accent" href="@Url.Action("CopyShared", "Trips", new { token = Model.ShareToken })">
+                    <i class="bi bi-copy"></i> Use this trip
+                </a>
+                <a class="btn btn-outline-navy" asp-controller="Destinations" asp-action="Index">
                     <i class="bi bi-compass"></i> Explore destinations
                 </a>
                 @if (User.Identity?.IsAuthenticated != true)

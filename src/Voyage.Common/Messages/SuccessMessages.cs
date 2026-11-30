@@ -14,6 +14,9 @@
         public const string TripUpdated = "Trip updated successfully.";
         public const string TripDeleted = "Trip deleted successfully.";
 
+        public const string TripCreatedWithPacking =
+            "Trip created successfully. {0} packing item(s) were copied from the original trip.";
+
         public const string ExpenseAdded = "Expense added successfully.";
         public const string ExpenseUpdated = "Expense updated successfully.";
         public const string ExpenseDeleted = "Expense deleted successfully.";

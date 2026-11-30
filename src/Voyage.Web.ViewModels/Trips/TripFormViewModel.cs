@@ -49,6 +49,10 @@ namespace Voyage.Web.ViewModels.Trips
         public List<int> SelectedDestinationIds { get; set; }
             = new List<int>();
 
+        public int? TemplateTripId { get; set; }
+
+        public string? TemplateTitle { get; set; }
+
         public IEnumerable<DestinationOptionViewModel> AvailableDestinations { get; set; }
             = new List<DestinationOptionViewModel>();
 
