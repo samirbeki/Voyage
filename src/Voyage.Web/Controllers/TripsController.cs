@@ -15,19 +15,22 @@ namespace Voyage.Web.Controllers
         private readonly ITripSharingService tripSharingService;
         private readonly ITripWeatherService tripWeatherService;
         private readonly ITripTemplateService tripTemplateService;
+        private readonly ITripPdfService tripPdfService;
 
         public TripsController(
             ITripService tripService,
             IPackingService packingService,
             ITripSharingService tripSharingService,
             ITripWeatherService tripWeatherService,
-            ITripTemplateService tripTemplateService)
+            ITripTemplateService tripTemplateService,
+            ITripPdfService tripPdfService)
         {
             this.tripService = tripService;
             this.packingService = packingService;
             this.tripSharingService = tripSharingService;
             this.tripWeatherService = tripWeatherService;
             this.tripTemplateService = tripTemplateService;
+            this.tripPdfService = tripPdfService;
         }
 
         public async Task<IActionResult> Index()
@@ -146,6 +149,19 @@ namespace Voyage.Web.Controllers
                 await packingService.GetProgressAsync(id);
 
             return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Pdf(int id)
+        {
+            var file = await tripPdfService.CreateAsync(id, GetUserId());
+
+            if (file == null)
+            {
+                return NotFound();
+            }
+
+            return File(file.Content, "application/pdf", file.FileName);
         }
 
         [HttpGet]

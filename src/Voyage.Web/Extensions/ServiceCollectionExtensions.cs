@@ -127,6 +127,7 @@ namespace Voyage.Web.Extensions
             services.AddScoped<IExpertTipService, ExpertTipService>();
             services.AddScoped<ITripSharingService, TripSharingService>();
             services.AddScoped<ITripTemplateService, TripTemplateService>();
+            services.AddScoped<ITripPdfService, TripPdfService>();
             services.AddScoped<ITripWeatherService, TripWeatherService>();
 
             services.AddMemoryCache();

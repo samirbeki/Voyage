@@ -309,6 +309,13 @@
                     </a>
 
                     <a class="btn btn-outline-navy"
+                       asp-action="Pdf"
+                       asp-route-id="@Model.Id">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        Download as PDF
+                    </a>
+
+                    <a class="btn btn-outline-navy"
                        asp-action="Copy"
                        asp-route-id="@Model.Id">
                         <i class="bi bi-copy"></i>
