@@ -44,7 +44,9 @@ namespace Voyage.Services
                     IsMine = userId != null && r.AuthorId == userId,
                     IsHidden = r.IsHidden,
                     IsExpert = expertRoleId != null && dbContext.UserRoles
-                        .Any(ur => ur.UserId == r.AuthorId && ur.RoleId == expertRoleId)
+                        .Any(ur => ur.UserId == r.AuthorId && ur.RoleId == expertRoleId),
+                    LikesCount = r.Likes.Count,
+                    IsLiked = userId != null && r.Likes.Any(l => l.UserId == userId)
                 })
                 .ToListAsync();
 

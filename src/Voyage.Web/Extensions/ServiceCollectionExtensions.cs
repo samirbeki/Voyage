@@ -107,6 +107,23 @@ namespace Voyage.Web.Extensions
                             AutoReplenishment = true
                         });
                 });
+
+                options.AddPolicy("likes", httpContext =>
+                {
+                    string partitionKey = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier)
+                        ?? httpContext.Connection.RemoteIpAddress?.ToString()
+                        ?? "anonymous";
+
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        partitionKey,
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 60,
+                            Window = TimeSpan.FromMinutes(1),
+                            QueueLimit = 0,
+                            AutoReplenishment = true
+                        });
+                });
             });
 
             return services;
@@ -120,6 +137,7 @@ namespace Voyage.Web.Extensions
             services.AddScoped<IHomeService, HomeService>();
             services.AddScoped<IExpenseService, ExpenseService>();
             services.AddScoped<IReviewService, ReviewService>();
+            services.AddScoped<IReviewLikeService, ReviewLikeService>();
             services.AddScoped<IFavoriteService, FavoriteService>();
             services.AddScoped<IPackingService, PackingService>();
             services.AddScoped<IStatisticsService, StatisticsService>();

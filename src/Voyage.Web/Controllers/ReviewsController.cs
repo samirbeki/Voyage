@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Voyage.Common.Constants;
 using Voyage.Common.Messages;
 using Voyage.Services.Contracts;
+using Voyage.Services.Results;
 using Voyage.Web.ViewModels.Reviews;
 
 namespace Voyage.Web.Controllers
@@ -11,10 +13,14 @@ namespace Voyage.Web.Controllers
     public class ReviewsController : BaseController
     {
         private readonly IReviewService reviewService;
+        private readonly IReviewLikeService reviewLikeService;
 
-        public ReviewsController(IReviewService reviewService)
+        public ReviewsController(
+            IReviewService reviewService,
+            IReviewLikeService reviewLikeService)
         {
             this.reviewService = reviewService;
+            this.reviewLikeService = reviewLikeService;
         }
 
         [HttpPost]
@@ -136,6 +142,41 @@ namespace Voyage.Web.Controllers
                 SuccessMessages.ReviewDeleted;
 
             return RedirectToDetails(destinationId.Value);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [EnableRateLimiting("likes")]
+        public async Task<IActionResult> Like(int id)
+        {
+            var result = await reviewLikeService.ToggleAsync(id, GetUserId());
+
+            if (result.Result == ReviewLikeResult.ReviewNotFound)
+            {
+                return NotFound();
+            }
+
+            bool isOwnReview = result.Result == ReviewLikeResult.OwnReview;
+
+            if (IsAjaxRequest())
+            {
+                var response = new ReviewLikeResponse
+                {
+                    Success = !isOwnReview,
+                    IsLiked = result.IsLiked,
+                    Count = result.Count,
+                    Message = isOwnReview ? ErrorMessages.ReviewOwnLike : null
+                };
+
+                return isOwnReview ? Conflict(response) : Ok(response);
+            }
+
+            if (isOwnReview)
+            {
+                TempData[TempDataKeys.ErrorMessage] = ErrorMessages.ReviewOwnLike;
+            }
+
+            return RedirectToDetails(result.DestinationId);
         }
 
         private IActionResult RedirectToDetails(int destinationId)

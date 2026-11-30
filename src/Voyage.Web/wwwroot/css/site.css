@@ -2388,6 +2388,70 @@ a.v-category-count:hover .bi-arrow-right {
     margin-top: 0.9rem;
 }
 
+.review-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+}
+
+.review-footer .review-actions {
+    margin-top: 0;
+}
+
+.review-like-form {
+    margin: 0;
+}
+
+.review-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--voyage-border);
+    border-radius: 999px;
+    background: var(--voyage-surface);
+    color: var(--voyage-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+.review-like-btn:hover,
+.review-like-btn:focus-visible {
+    border-color: #e11d48;
+    color: #e11d48;
+}
+
+.review-like-btn:active {
+    transform: scale(0.96);
+}
+
+.review-like-btn[disabled],
+.review-like-btn[aria-busy="true"] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.review-like-btn.is-liked {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #e11d48;
+}
+
+.review-like-btn.is-static,
+.review-like-btn.is-static:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--voyage-muted);
+    padding-left: 0;
+    cursor: default;
+}
+
 /* ---------- Packing list ---------- */
 
 .packing-progress-bar {

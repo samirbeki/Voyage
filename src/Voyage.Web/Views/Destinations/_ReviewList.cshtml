@@ -38,19 +38,48 @@ else
                     }
                 </div>
                 <p class="review-comment">@review.Comment</p>
-                @if (review.IsMine)
-                {
-                    <div class="review-actions">
-                        <a asp-controller="Reviews"
-                           asp-action="Edit"
-                           asp-route-id="@review.Id"
-                           class="btn btn-sm btn-outline-navy"><i class="bi bi-pencil"></i> Edit</a>
-                        <a asp-controller="Reviews"
-                           asp-action="Delete"
-                           asp-route-id="@review.Id"
-                           class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
-                    </div>
-                }
+                <div class="review-footer">
+                    @if (User.Identity?.IsAuthenticated == true && !review.IsMine && !review.IsHidden)
+                    {
+                        string likeLabel = review.IsLiked ? "Remove your like" : "Like this review";
+
+                        <form class="review-like-form"
+                              method="post"
+                              asp-controller="Reviews"
+                              asp-action="Like"
+                              asp-route-id="@review.Id">
+                            <button type="submit"
+                                    class="review-like-btn @(review.IsLiked ? "is-liked" : "")"
+                                    aria-pressed="@(review.IsLiked ? "true" : "false")"
+                                    aria-label="@likeLabel (@review.LikesCount)"
+                                    title="@likeLabel">
+                                <i class="bi @(review.IsLiked ? "bi-heart-fill" : "bi-heart")"></i>
+                                <span class="review-like-count">@review.LikesCount</span>
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="review-like-btn is-static"
+                              title="@review.LikesCount @(review.LikesCount == 1 ? "like" : "likes")">
+                            <i class="bi bi-heart"></i>
+                            <span class="review-like-count">@review.LikesCount</span>
+                        </span>
+                    }
+                    @if (review.IsMine)
+                    {
+                        <div class="review-actions">
+                            <a asp-controller="Reviews"
+                               asp-action="Edit"
+                               asp-route-id="@review.Id"
+                               class="btn btn-sm btn-outline-navy"><i class="bi bi-pencil"></i> Edit</a>
+                            <a asp-controller="Reviews"
+                               asp-action="Delete"
+                               asp-route-id="@review.Id"
+                               class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
+                        </div>
+                    }
+                </div>
             </li>
         }
     </ul>

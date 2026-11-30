@@ -791,6 +791,26 @@ namespace Voyage.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Voyage.Data.Models.ReviewLike", b =>
+                {
+                    b.Property<int>("ReviewId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("LikedOn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.HasKey("ReviewId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ReviewLikes");
+                });
+
             modelBuilder.Entity("Voyage.Data.Models.Trip", b =>
                 {
                     b.Property<int>("Id")
@@ -1004,6 +1024,25 @@ namespace Voyage.Data.Migrations
                     b.Navigation("Destination");
                 });
 
+            modelBuilder.Entity("Voyage.Data.Models.ReviewLike", b =>
+                {
+                    b.HasOne("Voyage.Data.Models.Review", "Review")
+                        .WithMany("Likes")
+                        .HasForeignKey("ReviewId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Review");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Voyage.Data.Models.Trip", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
@@ -1048,6 +1087,11 @@ namespace Voyage.Data.Migrations
                     b.Navigation("Reviews");
 
                     b.Navigation("TripDestinations");
+                });
+
+            modelBuilder.Entity("Voyage.Data.Models.Review", b =>
+                {
+                    b.Navigation("Likes");
                 });
 
             modelBuilder.Entity("Voyage.Data.Models.Trip", b =>

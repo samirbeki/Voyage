@@ -19,5 +19,9 @@
         public bool IsHidden { get; set; }
 
         public bool IsExpert { get; set; }
+
+        public int LikesCount { get; set; }
+
+        public bool IsLiked { get; set; }
     }
 }

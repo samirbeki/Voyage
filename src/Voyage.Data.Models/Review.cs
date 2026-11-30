@@ -36,5 +36,8 @@ namespace Voyage.Data.Models
         public int DestinationId { get; set; }
 
         public Destination Destination { get; set; } = null!;
+
+        public ICollection<ReviewLike> Likes { get; set; }
+            = new HashSet<ReviewLike>();
     }
 }

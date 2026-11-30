@@ -103,6 +103,9 @@
         public const string ReviewAlreadyExists =
             "You have already reviewed this destination.";
 
+        public const string ReviewOwnLike =
+            "You cannot like your own review.";
+
         public const string ReviewCouldNotBeSaved =
             "Your review could not be saved. Please check the form.";
 
