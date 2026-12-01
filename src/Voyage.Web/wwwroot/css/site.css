@@ -6,6 +6,7 @@
 :root {
     --voyage-navy: #0B1F3A;
     --voyage-navy-soft: #1C3557;
+    --voyage-heading: #0B1F3A;
     --voyage-accent: #F4A259;
     --voyage-accent-dark: #E08A3C;
     --voyage-teal: #2A9D8F;
@@ -57,7 +58,7 @@ a:hover {
 }
 
 h1, h2, h3, h4 {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     font-weight: 700;
 }
 
@@ -106,8 +107,8 @@ h1, h2, h3, h4 {
 }
 
 .btn-outline-navy {
-    border: 1px solid var(--voyage-navy);
-    color: var(--voyage-navy);
+    border: 1px solid var(--voyage-heading);
+    color: var(--voyage-heading);
     background: transparent;
 }
 
@@ -142,7 +143,8 @@ h1, h2, h3, h4 {
     color: rgba(255, 255, 255, 0.78) !important;
     font-weight: 500;
     border-radius: 8px;
-    padding: 0.45rem 0.8rem !important;
+    padding: 0.45rem 0.7rem !important;
+    white-space: nowrap;
     transition: color 0.15s, background 0.15s;
 }
 
@@ -378,7 +380,7 @@ h1, h2, h3, h4 {
 .v-card-link {
     font-weight: 600;
     text-decoration: none;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-card-link:hover {
@@ -552,7 +554,7 @@ h1, h2, h3, h4 {
 
 .v-form-card .form-label {
     font-weight: 600;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .form-control, .form-select {
@@ -645,7 +647,7 @@ h1, h2, h3, h4 {
     border: none;
     border-radius: 8px !important;
     margin: 0 0.15rem;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     font-weight: 500;
 }
 
@@ -782,7 +784,7 @@ h1, h2, h3, h4 {
     font-family: 'Playfair Display', serif;
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     margin-bottom: 0.4rem;
 }
 
@@ -820,7 +822,7 @@ h1, h2, h3, h4 {
     border-radius: 10px;
     display: grid;
     place-items: center;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     background: var(--voyage-bg);
     border: 1px solid var(--voyage-border);
     text-decoration: none;
@@ -878,7 +880,7 @@ h1, h2, h3, h4 {
     font-family: 'Playfair Display', serif;
     font-weight: 700;
     font-size: 2rem;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     text-align: center;
     margin-bottom: 0.35rem;
 }
@@ -998,7 +1000,7 @@ h1, h2, h3, h4 {
     font-size: 11rem;
     font-weight: 700;
     line-height: 1;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     opacity: 0.05;
     pointer-events: none;
 }
@@ -1026,7 +1028,7 @@ h1, h2, h3, h4 {
     font-family: 'Playfair Display', serif;
     font-weight: 700;
     font-size: clamp(1.6rem, 4vw, 2.2rem);
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     margin-bottom: 0.75rem;
 }
 
@@ -1161,7 +1163,7 @@ h1, h2, h3, h4 {
     gap: 0.6rem;
     font-family: var(--voyage-font-display);
     font-size: 1.5rem;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     margin-bottom: 1.25rem;
 }
 
@@ -1292,7 +1294,7 @@ a.v-category-count:hover .bi-arrow-right {
 .v-actions > .btn-outline-navy:hover,
 .v-actions > .btn-outline-navy:focus {
     background: none;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-actions > .btn-outline-navy:hover .bi-arrow-left {
@@ -1309,7 +1311,7 @@ a.v-category-count:hover .bi-arrow-right {
 .v-main > h1 {
     font-family: var(--voyage-font-display);
     font-size: 2.2rem;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     margin-bottom: 0.25rem;
 }
 
@@ -1322,11 +1324,11 @@ a.v-category-count:hover .bi-arrow-right {
 
 .v-main h3 {
     font-family: var(--voyage-font-display);
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .nav-pills .nav-link {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     border-radius: 0.6rem;
     font-weight: 500;
 }
@@ -1352,7 +1354,7 @@ a.v-category-count:hover .bi-arrow-right {
 .btn-primary:focus {
     background: var(--voyage-accent);
     border-color: var(--voyage-accent);
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .form-floating > .form-control::placeholder {
@@ -1400,7 +1402,7 @@ a.v-category-count:hover .bi-arrow-right {
     font-family: var(--voyage-font-display);
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-admin-card-text {
@@ -1569,7 +1571,7 @@ a.v-category-count:hover .bi-arrow-right {
 
 .v-expense-title {
     font-weight: 600;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     overflow-wrap: anywhere;
 }
 
@@ -1586,7 +1588,7 @@ a.v-category-count:hover .bi-arrow-right {
 }
 
 .v-expense-side strong {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     margin-right: 0.5rem;
@@ -1631,7 +1633,7 @@ a.v-category-count:hover .bi-arrow-right {
 .v-donut-total {
     font-size: 5.5px;
     font-weight: 700;
-    fill: var(--voyage-navy);
+    fill: var(--voyage-heading);
     text-anchor: middle;
 }
 
@@ -1682,7 +1684,7 @@ a.v-category-count:hover .bi-arrow-right {
 }
 
 .v-chart-legend strong {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -1743,7 +1745,7 @@ a.v-category-count:hover .bi-arrow-right {
     font-family: var(--voyage-font-display);
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     line-height: 1.1;
     overflow-wrap: anywhere;
 }
@@ -1817,7 +1819,7 @@ a.v-category-count:hover .bi-arrow-right {
     padding: 0.75rem 1rem;
     border-radius: var(--voyage-radius-sm);
     background: rgba(42, 157, 143, 0.08);
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-shared-note > i {
@@ -1849,7 +1851,7 @@ a.v-category-count:hover .bi-arrow-right {
     font-family: var(--voyage-font-display);
     font-size: 1.9rem;
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     line-height: 1.1;
 }
 
@@ -1922,7 +1924,7 @@ a.v-category-count:hover .bi-arrow-right {
 
 .v-weather-day {
     font-weight: 600;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-forecast-orb {
@@ -2100,7 +2102,7 @@ a.v-category-count:hover .bi-arrow-right {
     border: 1px solid var(--voyage-border);
     border-radius: 999px;
     background: var(--voyage-surface);
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     font-weight: 600;
     line-height: 1;
     text-decoration: none;
@@ -2196,7 +2198,7 @@ a.v-category-count:hover .bi-arrow-right {
 
 .rating-value {
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .rating-stars {
@@ -2289,7 +2291,7 @@ a.v-category-count:hover .bi-arrow-right {
 
 .review-author {
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 a.review-author {
@@ -2339,7 +2341,7 @@ a.review-author:focus-visible {
 
 .v-profile-destination {
     font-weight: 700;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     text-decoration: none;
 }
 
@@ -2409,7 +2411,7 @@ a.review-author:focus-visible {
 .expert-tip-content {
     margin-bottom: 0.6rem;
     font-size: 1.02rem;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     overflow-wrap: anywhere;
 }
 
@@ -2517,8 +2519,8 @@ a.review-author:focus-visible {
 }
 
 .review-replies-toggle[aria-expanded="true"] {
-    border-color: var(--voyage-navy);
-    color: var(--voyage-navy);
+    border-color: var(--voyage-heading);
+    color: var(--voyage-heading);
 }
 
 .review-replies {
@@ -2580,7 +2582,7 @@ a.review-author:focus-visible {
 
 .review-reply-actions a:hover,
 .review-reply-actions a:focus-visible {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     text-decoration: underline;
 }
 
@@ -2771,7 +2773,7 @@ a.review-author:focus-visible {
 }
 
 .v-map-link:hover {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-map-directions {
@@ -2847,7 +2849,7 @@ a.review-author:focus-visible {
 
 .v-reminder-title {
     display: block;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
     margin-bottom: 0.35rem;
 }
 
@@ -2883,7 +2885,7 @@ a.review-author:focus-visible {
 }
 
 .v-reminder-link:hover {
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-reminder-link .bi {
@@ -2981,8 +2983,8 @@ a.review-author:focus-visible {
 }
 
 .v-weather-tab:hover {
-    color: var(--voyage-navy);
-    border-color: var(--voyage-navy);
+    color: var(--voyage-heading);
+    border-color: var(--voyage-heading);
 }
 
 .v-weather-tab.active {
@@ -2998,7 +3000,7 @@ a.review-author:focus-visible {
     margin-bottom: 0.75rem;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--voyage-navy);
+    color: var(--voyage-heading);
 }
 
 .v-main .v-trip-weather-place {
@@ -3032,4 +3034,195 @@ a.review-author:focus-visible {
     margin: 1.25rem 0 0;
     font-size: 0.85rem;
     color: var(--voyage-muted);
+}
+
+.v-navbar .btn {
+    white-space: nowrap;
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .v-navbar .nav-link {
+        padding: 0.45rem 0.5rem !important;
+        font-size: 0.95rem;
+    }
+}
+
+.v-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.v-theme-toggle:hover,
+.v-theme-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--voyage-accent);
+    color: var(--voyage-accent);
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --voyage-navy: #12284A;
+    --voyage-navy-soft: #1E3A63;
+    --voyage-heading: #E6EDF7;
+    --voyage-bg: #0B1220;
+    --voyage-surface: #141D2F;
+    --voyage-text: #D3DCE8;
+    --voyage-muted: #94A3B8;
+    --voyage-border: #2A3650;
+    --voyage-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    --voyage-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
+    --bs-body-bg: #141D2F;
+    --bs-body-color: #D3DCE8;
+    --bs-border-color: #2A3650;
+    --bs-secondary-bg: #1A2438;
+    --bs-tertiary-bg: #1A2438;
+}
+
+[data-bs-theme="dark"] .btn-navy,
+[data-bs-theme="dark"] .btn-primary,
+[data-bs-theme="dark"] .v-weather-tab.active,
+[data-bs-theme="dark"] .nav-pills .nav-link.active,
+[data-bs-theme="dark"] .pagination .page-item.active .page-link {
+    background: var(--voyage-navy-soft);
+    border-color: #2E4D7A;
+}
+
+[data-bs-theme="dark"] .btn-navy:hover,
+[data-bs-theme="dark"] .btn-navy:focus {
+    background: #2B4C7E;
+    border-color: #2B4C7E;
+}
+
+[data-bs-theme="dark"] .btn-outline-navy:hover,
+[data-bs-theme="dark"] .v-icon-btn:hover,
+[data-bs-theme="dark"] .v-icon-btn:focus-visible {
+    background: var(--voyage-navy-soft);
+    border-color: var(--voyage-navy-soft);
+}
+
+[data-bs-theme="dark"] .v-check-item,
+[data-bs-theme="dark"] .v-weather-tab {
+    background: var(--voyage-surface);
+    border-color: var(--voyage-border);
+}
+
+[data-bs-theme="dark"] .v-check-item:has(input:checked) {
+    background: rgba(244, 162, 89, 0.12);
+}
+
+[data-bs-theme="dark"] .v-check-name {
+    color: var(--voyage-heading);
+}
+
+[data-bs-theme="dark"] .v-check-country {
+    color: var(--voyage-muted);
+}
+
+[data-bs-theme="dark"] .v-alert {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.35);
+    color: #86EFAC;
+}
+
+[data-bs-theme="dark"] .v-alert-success,
+[data-bs-theme="dark"] .v-chip-success {
+    color: #5EEAD4;
+}
+
+[data-bs-theme="dark"] .v-alert-danger {
+    background: rgba(220, 38, 38, 0.15);
+    border-color: rgba(220, 38, 38, 0.4);
+    color: #FCA5A5;
+}
+
+[data-bs-theme="dark"] .favorite-btn.is-favorite,
+[data-bs-theme="dark"] .review-like-btn.is-liked {
+    background: rgba(225, 29, 72, 0.15);
+    border-color: rgba(225, 29, 72, 0.45);
+    color: #FB7185;
+}
+
+[data-bs-theme="dark"] .star-empty,
+[data-bs-theme="dark"] .review-star-label {
+    color: #5B6B82;
+}
+
+[data-bs-theme="dark"] .review-star-label.is-active {
+    color: #F5B301;
+}
+
+[data-bs-theme="dark"] .packing-check {
+    border-color: #64748B;
+}
+
+[data-bs-theme="dark"] .v-budget-warning-text {
+    color: #FBBF24;
+}
+
+[data-bs-theme="dark"] .v-packing-due {
+    color: #FDBA74;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[data-bs-theme="dark"] .v-forecast-bar {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+[data-bs-theme="dark"] .v-forecast-day {
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--forecast-to) 14%, var(--voyage-surface)),
+        color-mix(in srgb, var(--forecast-to) 28%, var(--voyage-surface)));
+}
+
+[data-bs-theme="dark"] .v-forecast-orb {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+[data-bs-theme="dark"] .v-map .leaflet-tile {
+    filter: brightness(0.85) contrast(1.05);
+}
+
+[data-bs-theme="dark"] .v-status-completed,
+[data-bs-theme="dark"] .v-badge-countdown-completed {
+    color: #4B5563;
+}
+
+[data-bs-theme="dark"] .favorite-btn-compact,
+[data-bs-theme="dark"] .favorite-btn-compact.is-favorite {
+    background: rgba(20, 29, 47, 0.9);
+    border-color: transparent;
+}
+
+:where([data-bs-theme="dark"]) a {
+    color: #8FB4E8;
+}
+
+[data-bs-theme="dark"] .v-category-count,
+[data-bs-theme="dark"] .v-stat-card-label,
+[data-bs-theme="dark"] .v-weather-desc,
+[data-bs-theme="dark"] .v-weather-forecast-desc {
+    color: #A9B8CF;
+}
+
+[data-bs-theme="dark"] .v-chart-transport {
+    stroke: #7FA6D9;
+    color: #7FA6D9;
+}
+
+[data-bs-theme="dark"] .v-profile-avatar {
+    box-shadow: 0 0 0 2px var(--voyage-border);
 }

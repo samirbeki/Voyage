@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Voyage.Web.styles.css" asp-append-version="true" />
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
@@ -82,7 +83,7 @@
                                    asp-area=""
                                    asp-controller="Favorites"
                                    asp-action="Index">
-                                    <i class="bi bi-heart"></i> Favorites
+                                    Favorites
                                 </a>
                             </li>
 
@@ -91,7 +92,7 @@
                                    asp-area=""
                                    asp-controller="Statistics"
                                    asp-action="Index">
-                                    <i class="bi bi-bar-chart"></i> Statistics
+                                    Statistics
                                 </a>
                             </li>
                         }
@@ -104,7 +105,7 @@
                                    asp-area="Moderator"
                                    asp-controller="Reviews"
                                    asp-action="Index">
-                                    <i class="bi bi-shield-check"></i> Moderation
+                                    Moderation
                                 </a>
                             </li>
                         }
@@ -116,13 +117,22 @@
                                    asp-area="Admin"
                                    asp-controller="Home"
                                    asp-action="Index">
-                                    <i class="bi bi-shield-lock"></i> Admin
+                                    Admin
                                 </a>
                             </li>
                         }
                     </ul>
 
                     <div class="d-flex flex-column flex-xl-row align-items-xl-center gap-2">
+                        <button type="button"
+                                class="v-theme-toggle"
+                                id="theme-toggle"
+                                aria-label="Switch to dark mode"
+                                aria-pressed="false"
+                                title="Switch to dark mode">
+                            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                        </button>
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <a class="btn btn-accent btn-sm px-3"
