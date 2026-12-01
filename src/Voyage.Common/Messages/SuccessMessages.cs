@@ -29,6 +29,10 @@
         public const string ReviewShown = "The review is visible again.";
         public const string ReviewDeletedByModerator = "The review was deleted.";
 
+        public const string CommentAdded = "Your comment was posted.";
+        public const string CommentUpdated = "Your comment was updated.";
+        public const string CommentDeleted = "The comment was deleted.";
+
         public const string FavoriteAdded = "Destination saved to your favorites.";
         public const string FavoriteRemoved = "Destination removed from your favorites.";
 

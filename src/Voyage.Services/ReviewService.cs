@@ -47,7 +47,20 @@ namespace Voyage.Services
                     IsExpert = expertRoleId != null && dbContext.UserRoles
                         .Any(ur => ur.UserId == r.AuthorId && ur.RoleId == expertRoleId),
                     LikesCount = r.Likes.Count,
-                    IsLiked = userId != null && r.Likes.Any(l => l.UserId == userId)
+                    IsLiked = userId != null && r.Likes.Any(l => l.UserId == userId),
+                    Comments = r.Comments
+                        .OrderBy(c => c.CreatedOn)
+                        .Select(c => new ReviewCommentViewModel
+                        {
+                            Id = c.Id,
+                            AuthorId = c.AuthorId,
+                            AuthorName = c.Author.UserName!,
+                            Content = c.Content,
+                            CreatedOn = c.CreatedOn,
+                            IsEdited = c.ModifiedOn != null,
+                            IsMine = userId != null && c.AuthorId == userId
+                        })
+                        .ToList()
                 })
                 .ToListAsync();
 
@@ -279,15 +292,22 @@ namespace Voyage.Services
 
             foreach (var review in list)
             {
-                int atIndex = review.AuthorName.IndexOf('@');
+                review.AuthorName = ToDisplayName(review.AuthorName);
 
-                if (atIndex > 0)
+                foreach (var comment in review.Comments)
                 {
-                    review.AuthorName = review.AuthorName[..atIndex];
+                    comment.AuthorName = ToDisplayName(comment.AuthorName);
                 }
             }
 
             return list;
+        }
+
+        private static string ToDisplayName(string userName)
+        {
+            int atIndex = userName.IndexOf('@');
+
+            return atIndex > 0 ? userName[..atIndex] : userName;
         }
     }
 }

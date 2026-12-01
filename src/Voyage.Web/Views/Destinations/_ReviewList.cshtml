@@ -1,4 +1,8 @@
 ﻿@model IEnumerable<ReviewViewModel>
+@{
+    bool isSignedIn = User.Identity?.IsAuthenticated == true;
+    bool canModerate = User.IsInRole(RoleConstants.Moderator) || User.IsInRole(RoleConstants.Administrator);
+}
 @if (!Model.Any())
 {
     <partial name="_EmptyState" model="@(new EmptyStateViewModel
@@ -42,33 +46,45 @@ else
                 </div>
                 <p class="review-comment">@review.Comment</p>
                 <div class="review-footer">
-                    @if (User.Identity?.IsAuthenticated == true && !review.IsMine && !review.IsHidden)
-                    {
-                        string likeLabel = review.IsLiked ? "Remove your like" : "Like this review";
+                    <div class="review-reactions">
+                        @if (isSignedIn && !review.IsMine && !review.IsHidden)
+                        {
+                            string likeLabel = review.IsLiked ? "Remove your like" : "Like this review";
 
-                        <form class="review-like-form"
-                              method="post"
-                              asp-controller="Reviews"
-                              asp-action="Like"
-                              asp-route-id="@review.Id">
-                            <button type="submit"
-                                    class="review-like-btn @(review.IsLiked ? "is-liked" : "")"
-                                    aria-pressed="@(review.IsLiked ? "true" : "false")"
-                                    aria-label="@likeLabel (@review.LikesCount)"
-                                    title="@likeLabel">
-                                <i class="bi @(review.IsLiked ? "bi-heart-fill" : "bi-heart")"></i>
+                            <form class="review-like-form"
+                                  method="post"
+                                  asp-controller="Reviews"
+                                  asp-action="Like"
+                                  asp-route-id="@review.Id">
+                                <button type="submit"
+                                        class="review-like-btn @(review.IsLiked ? "is-liked" : "")"
+                                        aria-pressed="@(review.IsLiked ? "true" : "false")"
+                                        aria-label="@likeLabel (@review.LikesCount)"
+                                        title="@likeLabel">
+                                    <i class="bi @(review.IsLiked ? "bi-heart-fill" : "bi-heart")"></i>
+                                    <span class="review-like-count">@review.LikesCount</span>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="review-like-btn is-static"
+                                  title="@review.LikesCount @(review.LikesCount == 1 ? "like" : "likes")">
+                                <i class="bi bi-heart"></i>
                                 <span class="review-like-count">@review.LikesCount</span>
-                            </button>
-                        </form>
-                    }
-                    else
-                    {
-                        <span class="review-like-btn is-static"
-                              title="@review.LikesCount @(review.LikesCount == 1 ? "like" : "likes")">
-                            <i class="bi bi-heart"></i>
-                            <span class="review-like-count">@review.LikesCount</span>
-                        </span>
-                    }
+                            </span>
+                        }
+                        <button type="button"
+                                class="review-like-btn review-replies-toggle"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#comments-@review.Id"
+                                aria-expanded="false"
+                                aria-controls="comments-@review.Id"
+                                title="Comments">
+                            <i class="bi bi-chat"></i>
+                            <span>@review.Comments.Count</span>
+                        </button>
+                    </div>
                     @if (review.IsMine)
                     {
                         <div class="review-actions">
@@ -81,6 +97,86 @@ else
                                asp-route-id="@review.Id"
                                class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
                         </div>
+                    }
+                </div>
+                <div class="collapse review-replies" id="comments-@review.Id">
+                    @if (review.Comments.Any())
+                    {
+                        <ul class="review-reply-list">
+                            @foreach (var comment in review.Comments)
+                            {
+                                <li class="review-reply">
+                                    <div class="review-reply-meta">
+                                        <a class="review-author"
+                                           asp-controller="Profiles"
+                                           asp-action="Index"
+                                           asp-route-id="@comment.AuthorId">@comment.AuthorName</a>
+                                        <span class="review-date">
+                                            @comment.CreatedOn.ToLocalTime().ToString("dd MMM yyyy")
+                                            @if (comment.IsEdited)
+                                            {
+                                                <em>(edited)</em>
+                                            }
+                                        </span>
+                                    </div>
+                                    <p class="review-reply-text">@comment.Content</p>
+                                    @if (comment.IsMine || canModerate)
+                                    {
+                                        <div class="review-reply-actions">
+                                            @if (comment.IsMine)
+                                            {
+                                                <a asp-controller="Comments"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@comment.Id">Edit</a>
+                                            }
+                                            <form method="post"
+                                                  asp-controller="Comments"
+                                                  asp-action="Delete"
+                                                  asp-route-id="@comment.Id"
+                                                  onsubmit="return confirm('Delete this comment?');">
+                                                <button type="submit" class="review-reply-delete">
+                                                    @(comment.IsMine ? "Delete" : "Remove as moderator")
+                                                </button>
+                                            </form>
+                                        </div>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="review-reply-empty">No comments yet.</p>
+                    }
+
+                    @if (isSignedIn && !review.IsHidden)
+                    {
+                        <form class="review-reply-form"
+                              method="post"
+                              asp-controller="Comments"
+                              asp-action="Add"
+                              asp-route-reviewId="@review.Id">
+                            <label class="visually-hidden" for="comment-@review.Id">Write a comment</label>
+                            <textarea id="comment-@review.Id"
+                                      name="Content"
+                                      class="form-control"
+                                      rows="2"
+                                      minlength="@ReviewCommentValidationConstants.ContentMinLength"
+                                      maxlength="@ReviewCommentValidationConstants.ContentMaxLength"
+                                      placeholder="Write a comment..."
+                                      required></textarea>
+                            <button type="submit" class="btn btn-sm btn-navy">
+                                <i class="bi bi-send"></i> Post
+                            </button>
+                        </form>
+                    }
+                    else if (!isSignedIn)
+                    {
+                        <p class="review-reply-empty">
+                            <a asp-area="Identity"
+                               asp-page="/Account/Login"
+                               asp-route-returnUrl="@Context.Request.Path">Log in</a> to join the conversation.
+                        </p>
                     }
                 </div>
             </li>

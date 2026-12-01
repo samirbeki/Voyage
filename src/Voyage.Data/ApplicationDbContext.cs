@@ -21,6 +21,8 @@ namespace Voyage.Data
 
         public DbSet<ReviewLike> ReviewLikes { get; set; } = null!;
 
+        public DbSet<ReviewComment> ReviewComments { get; set; } = null!;
+
         public DbSet<Favorite> Favorites { get; set; } = null!;
 
         public DbSet<PackingItem> PackingItems { get; set; } = null!;

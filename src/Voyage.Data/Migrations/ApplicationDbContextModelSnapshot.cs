@@ -791,6 +791,46 @@ namespace Voyage.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Voyage.Data.Models.ReviewComment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ReviewId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ReviewId", "CreatedOn");
+
+                    b.ToTable("ReviewComments");
+                });
+
             modelBuilder.Entity("Voyage.Data.Models.ReviewLike", b =>
                 {
                     b.Property<int>("ReviewId")
@@ -1024,6 +1064,25 @@ namespace Voyage.Data.Migrations
                     b.Navigation("Destination");
                 });
 
+            modelBuilder.Entity("Voyage.Data.Models.ReviewComment", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Voyage.Data.Models.Review", "Review")
+                        .WithMany("Comments")
+                        .HasForeignKey("ReviewId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Review");
+                });
+
             modelBuilder.Entity("Voyage.Data.Models.ReviewLike", b =>
                 {
                     b.HasOne("Voyage.Data.Models.Review", "Review")
@@ -1091,6 +1150,8 @@ namespace Voyage.Data.Migrations
 
             modelBuilder.Entity("Voyage.Data.Models.Review", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("Likes");
                 });
 

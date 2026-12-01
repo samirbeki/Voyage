@@ -39,5 +39,8 @@ namespace Voyage.Data.Models
 
         public ICollection<ReviewLike> Likes { get; set; }
             = new HashSet<ReviewLike>();
+
+        public ICollection<ReviewComment> Comments { get; set; }
+            = new HashSet<ReviewComment>();
     }
 }

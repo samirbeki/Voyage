@@ -25,5 +25,8 @@
         public int LikesCount { get; set; }
 
         public bool IsLiked { get; set; }
+
+        public List<ReviewCommentViewModel> Comments { get; set; }
+            = new List<ReviewCommentViewModel>();
     }
 }
