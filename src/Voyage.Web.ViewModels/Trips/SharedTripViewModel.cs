@@ -11,6 +11,8 @@ namespace Voyage.Web.ViewModels.Trips
 
         public string? Description { get; set; }
 
+        public string OwnerId { get; set; } = null!;
+
         public string OwnerName { get; set; } = null!;
 
         public DateTime StartDate { get; set; }

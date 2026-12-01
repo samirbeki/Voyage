@@ -8,6 +8,8 @@
 
         public string Comment { get; set; } = null!;
 
+        public string AuthorId { get; set; } = null!;
+
         public string AuthorName { get; set; } = null!;
 
         public DateTime CreatedOn { get; set; }

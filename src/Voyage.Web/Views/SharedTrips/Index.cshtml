@@ -30,7 +30,9 @@
 
 <p class="v-shared-note">
     <i class="bi bi-link-45deg"></i>
-    A trip shared by <strong>@Model.OwnerName</strong>. This is a read-only view.
+    A trip shared by
+    <a class="fw-bold" asp-controller="Profiles" asp-action="Index" asp-route-id="@Model.OwnerId">@Model.OwnerName</a>.
+    This is a read-only view.
 </p>
 
 <div class="row g-4">

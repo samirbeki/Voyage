@@ -15,7 +15,10 @@ else
         {
             <li class="review-item @(review.IsHidden ? "review-hidden" : "") @(review.IsExpert ? "review-expert" : "")">
                 <div class="review-header">
-                    <span class="review-author">@review.AuthorName</span>
+                    <a class="review-author"
+                       asp-controller="Profiles"
+                       asp-action="Index"
+                       asp-route-id="@review.AuthorId">@review.AuthorName</a>
                     @if (review.IsExpert)
                     {
                         <span class="review-expert-badge" title="Reviews from travel experts are shown first">

@@ -138,6 +138,7 @@ namespace Voyage.Web.Extensions
             services.AddScoped<IExpenseService, ExpenseService>();
             services.AddScoped<IReviewService, ReviewService>();
             services.AddScoped<IReviewLikeService, ReviewLikeService>();
+            services.AddScoped<IProfileService, ProfileService>();
             services.AddScoped<IFavoriteService, FavoriteService>();
             services.AddScoped<IPackingService, PackingService>();
             services.AddScoped<IStatisticsService, StatisticsService>();

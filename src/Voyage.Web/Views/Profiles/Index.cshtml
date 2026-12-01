@@ -1,0 +1,136 @@
+﻿@model Voyage.Web.ViewModels.Profiles.PublicProfileViewModel
+
+@{
+    ViewData["Title"] = Model.DisplayName;
+}
+
+<div class="v-profile-header">
+    <div class="v-profile-avatar" aria-hidden="true">@Model.DisplayName[..1].ToUpperInvariant()</div>
+    <div>
+        <h1 class="v-page-title">@Model.DisplayName</h1>
+        <div class="v-profile-badges">
+            @if (Model.IsTravelExpert)
+            {
+                <span class="review-expert-badge">
+                    <i class="bi bi-patch-check-fill"></i> Travel Expert
+                </span>
+            }
+            @if (Model.IsMine)
+            {
+                <span class="v-profile-note">
+                    <i class="bi bi-eye"></i> This is how other travelers see you.
+                </span>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-5">
+    <div class="col-6 col-lg-3">
+        <div class="v-stat-card">
+            <i class="bi bi-chat-square-text v-stat-card-icon"></i>
+            <span class="v-stat-card-number">@Model.ReviewsCount</span>
+            <span class="v-stat-card-label">@(Model.ReviewsCount == 1 ? "Review" : "Reviews")</span>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="v-stat-card">
+            <i class="bi bi-star v-stat-card-icon"></i>
+            <span class="v-stat-card-number">@(Model.ReviewsCount == 0 ? "–" : Model.AverageRating.ToString("0.0"))</span>
+            <span class="v-stat-card-label">Average rating</span>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="v-stat-card">
+            <i class="bi bi-heart v-stat-card-icon"></i>
+            <span class="v-stat-card-number">@Model.LikesReceived</span>
+            <span class="v-stat-card-label">@(Model.LikesReceived == 1 ? "Like received" : "Likes received")</span>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="v-stat-card">
+            <i class="bi bi-globe-europe-africa v-stat-card-icon"></i>
+            <span class="v-stat-card-number">@Model.CountriesCount</span>
+            <span class="v-stat-card-label">@(Model.CountriesCount == 1 ? "Country reviewed" : "Countries reviewed")</span>
+        </div>
+    </div>
+</div>
+
+@if (Model.ExpertTips.Any())
+{
+    <section class="v-section pt-0">
+        <h2 class="v-section-title mb-3">Expert tips</h2>
+        <ul class="expert-tip-list">
+            @foreach (var tip in Model.ExpertTips)
+            {
+                <li class="expert-tip">
+                    <i class="bi bi-lightbulb-fill expert-tip-icon"></i>
+                    <div class="expert-tip-body">
+                        <a class="v-profile-destination"
+                           asp-controller="Destinations"
+                           asp-action="Details"
+                           asp-route-id="@tip.DestinationId"
+                           asp-fragment="expert-tips">@tip.DestinationName</a>
+                        <p class="expert-tip-content">@tip.Content</p>
+                        <span class="review-date">@tip.CreatedOn.ToLocalTime().ToString("dd MMM yyyy")</span>
+                    </div>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+<section class="v-section pt-0">
+    <h2 class="v-section-title mb-3">Reviews</h2>
+
+    @if (!Model.Reviews.Any())
+    {
+        <partial name="_EmptyState" model="@(new EmptyStateViewModel
+        {
+            Icon = "bi-chat-square-text",
+            Title = "No reviews yet",
+            Message = Model.IsMine
+                ? "Share your experience on a destination and it will appear here."
+                : "This traveler has not shared any reviews yet."
+        })" />
+    }
+    else
+    {
+        <ul class="review-list">
+            @foreach (var review in Model.Reviews)
+            {
+                <li class="review-item">
+                    <div class="review-header">
+                        <a class="v-profile-destination"
+                           asp-controller="Destinations"
+                           asp-action="Details"
+                           asp-route-id="@review.DestinationId"
+                           asp-fragment="reviews">@review.DestinationName</a>
+                        <span class="review-date">@review.Country</span>
+                        <span class="review-rating" title="@review.Rating / 5">
+                            <partial name="_RatingStars" model="(double)review.Rating" />
+                        </span>
+                        <span class="review-date">
+                            @review.CreatedOn.ToLocalTime().ToString("dd MMM yyyy")
+                            @if (review.IsEdited)
+                            {
+                                <em>(edited)</em>
+                            }
+                        </span>
+                    </div>
+                    <p class="review-comment">@review.Comment</p>
+                    <div class="review-footer">
+                        <span class="review-like-btn is-static"
+                              title="@review.LikesCount @(review.LikesCount == 1 ? "like" : "likes")">
+                            <i class="bi bi-heart"></i>
+                            <span class="review-like-count">@review.LikesCount</span>
+                        </span>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</section>

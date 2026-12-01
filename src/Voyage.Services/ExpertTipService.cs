@@ -38,6 +38,7 @@ namespace Voyage.Services
                 {
                     Id = t.Id,
                     Content = t.Content,
+                    AuthorId = t.AuthorId,
                     AuthorName = t.Author.UserName!,
                     CreatedOn = t.CreatedOn,
                     IsEdited = t.ModifiedOn != null,

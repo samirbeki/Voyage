@@ -84,6 +84,7 @@ namespace Voyage.Services
                     t.Description,
                     t.StartDate,
                     t.EndDate,
+                    t.OwnerId,
                     OwnerName = t.Owner.UserName!,
                     CoverImageUrl = t.CoverImageUrl == null || t.CoverImageUrl == ""
                         ? t.TripDestinations
@@ -122,6 +123,7 @@ namespace Voyage.Services
                 ShareToken = token,
                 Title = trip.Title,
                 Description = trip.Description,
+                OwnerId = trip.OwnerId,
                 OwnerName = atIndex > 0 ? trip.OwnerName[..atIndex] : trip.OwnerName,
                 StartDate = trip.StartDate,
                 EndDate = trip.EndDate,

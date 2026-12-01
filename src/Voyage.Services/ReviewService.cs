@@ -38,6 +38,7 @@ namespace Voyage.Services
                     Id = r.Id,
                     Rating = r.Rating,
                     Comment = r.Comment,
+                    AuthorId = r.AuthorId,
                     AuthorName = r.Author.UserName!,
                     CreatedOn = r.CreatedOn,
                     IsEdited = r.ModifiedOn != null,

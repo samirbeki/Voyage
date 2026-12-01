@@ -25,7 +25,10 @@
                     <div class="expert-tip-body">
                         <p class="expert-tip-content">@tip.Content</p>
                         <div class="expert-tip-meta">
-                            <span class="review-author">@tip.AuthorName</span>
+                            <a class="review-author"
+                               asp-controller="Profiles"
+                               asp-action="Index"
+                               asp-route-id="@tip.AuthorId">@tip.AuthorName</a>
                             <span class="review-expert-badge">
                                 <i class="bi bi-patch-check-fill"></i> Travel Expert
                             </span>

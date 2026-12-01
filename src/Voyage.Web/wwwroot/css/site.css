@@ -2292,6 +2292,63 @@ a.v-category-count:hover .bi-arrow-right {
     color: var(--voyage-navy);
 }
 
+a.review-author {
+    text-decoration: none;
+}
+
+a.review-author:hover,
+a.review-author:focus-visible {
+    color: var(--voyage-accent);
+    text-decoration: underline;
+}
+
+.v-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.v-profile-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: var(--voyage-navy);
+    color: var(--voyage-accent);
+    font-family: var(--voyage-font-display);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.v-profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.4rem;
+}
+
+.v-profile-note {
+    font-size: 0.9rem;
+    color: var(--voyage-muted);
+}
+
+.v-profile-destination {
+    font-weight: 700;
+    color: var(--voyage-navy);
+    text-decoration: none;
+}
+
+.v-profile-destination:hover,
+.v-profile-destination:focus-visible {
+    color: var(--voyage-accent);
+    text-decoration: underline;
+}
+
 .review-date {
     font-size: 0.85rem;
     color: var(--voyage-muted);
