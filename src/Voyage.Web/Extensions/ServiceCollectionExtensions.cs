@@ -8,6 +8,7 @@ using Voyage.Data;
 using Voyage.Data.Identity;
 using Voyage.Services;
 using Voyage.Services.Contracts;
+using Voyage.Services.Realtime;
 using Voyage.Web.Infrastructure.ModelBinding;
 
 namespace Voyage.Web.Extensions
@@ -148,6 +149,9 @@ namespace Voyage.Web.Extensions
 
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
+            services.AddSignalR();
+            services.AddScoped<IReviewActivityNotifier, ReviewActivityNotifier>();
+
             services.AddScoped<IDestinationService, DestinationService>();
             services.AddScoped<ITripService, TripService>();
             services.AddScoped<ICategoryService, CategoryService>();

@@ -14,10 +14,14 @@ namespace Voyage.Web.Controllers
     public class CommentsController : BaseController
     {
         private readonly IReviewCommentService commentService;
+        private readonly IReviewActivityNotifier activityNotifier;
 
-        public CommentsController(IReviewCommentService commentService)
+        public CommentsController(
+            IReviewCommentService commentService,
+            IReviewActivityNotifier activityNotifier)
         {
             this.commentService = commentService;
+            this.activityNotifier = activityNotifier;
         }
 
         [HttpPost]
@@ -38,6 +42,7 @@ namespace Voyage.Web.Controllers
             }
             else
             {
+                await activityNotifier.CommentsChangedAsync(result.DestinationId, result.ReviewId);
                 TempData[TempDataKeys.SuccessMessage] = SuccessMessages.CommentAdded;
             }
 
@@ -90,6 +95,7 @@ namespace Voyage.Web.Controllers
                     return RedirectToAction(nameof(Edit), new { id });
             }
 
+            await activityNotifier.CommentsChangedAsync(result.DestinationId, result.ReviewId);
             TempData[TempDataKeys.SuccessMessage] = SuccessMessages.CommentUpdated;
 
             return RedirectToComments(result);
@@ -112,6 +118,7 @@ namespace Voyage.Web.Controllers
                     return Forbid();
             }
 
+            await activityNotifier.CommentsChangedAsync(result.DestinationId, result.ReviewId);
             TempData[TempDataKeys.SuccessMessage] = SuccessMessages.CommentDeleted;
 
             return RedirectToComments(result);

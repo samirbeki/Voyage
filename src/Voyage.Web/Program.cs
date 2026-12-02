@@ -1,4 +1,5 @@
-﻿using Voyage.Web.Extensions;
+﻿using Voyage.Services.Realtime;
+using Voyage.Web.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,5 +45,7 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+
+app.MapHub<DestinationHub>(DestinationHub.Path);
 
 app.Run();

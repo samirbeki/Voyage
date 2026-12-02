@@ -14,13 +14,16 @@ namespace Voyage.Web.Controllers
     {
         private readonly IReviewService reviewService;
         private readonly IReviewLikeService reviewLikeService;
+        private readonly IReviewActivityNotifier activityNotifier;
 
         public ReviewsController(
             IReviewService reviewService,
-            IReviewLikeService reviewLikeService)
+            IReviewLikeService reviewLikeService,
+            IReviewActivityNotifier activityNotifier)
         {
             this.reviewService = reviewService;
             this.reviewLikeService = reviewLikeService;
+            this.activityNotifier = activityNotifier;
         }
 
         [HttpPost]
@@ -157,6 +160,11 @@ namespace Voyage.Web.Controllers
             }
 
             bool isOwnReview = result.Result == ReviewLikeResult.OwnReview;
+
+            if (!isOwnReview)
+            {
+                await activityNotifier.LikesChangedAsync(result.DestinationId, id, result.Count);
+            }
 
             if (IsAjaxRequest())
             {

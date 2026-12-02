@@ -192,7 +192,7 @@
     <partial name="_ExpertTips" model="Model" />
 }
 
-<section id="reviews" class="v-section reviews-section">
+<section id="reviews" class="v-section reviews-section" data-live-destination="@Model.Id">
     <div class="reviews-heading">
         <h2 class="v-section-title">Reviews</h2>
 
@@ -232,6 +232,10 @@
     <script src="~/js/review-form.js" asp-append-version="true"></script>
     <script src="~/js/review-likes.js" asp-append-version="true"></script>
     <script src="~/js/review-comments.js" asp-append-version="true"></script>
+    <script src="https://unpkg.com/@@microsoft/signalr@10.0.11/dist/browser/signalr.min.js"
+            integrity="sha384-N+pL/4qXZHZcvsa6hVMd5/7cdF3lC59ZMNHeQyRo5q9jmC7yw0hcJILPjUDSU7ZS"
+            crossorigin="anonymous"></script>
+    <script src="~/js/review-live.js" asp-append-version="true"></script>
     <script src="~/js/weather.js" asp-append-version="true"></script>
 
     @if (Model.HasCoordinates)
