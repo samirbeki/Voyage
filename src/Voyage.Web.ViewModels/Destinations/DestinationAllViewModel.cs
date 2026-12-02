@@ -19,5 +19,7 @@
         public int ReviewsCount { get; set; }
 
         public bool IsFavorite { get; set; }
+
+        public double? DistanceKm { get; set; }
     }
 }

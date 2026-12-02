@@ -5,6 +5,7 @@
         NameAsc,
         NameDesc,
         Popular,
-        HighestRated
+        HighestRated,
+        Nearest
     }
 }

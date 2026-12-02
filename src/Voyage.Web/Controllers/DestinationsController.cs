@@ -31,13 +31,17 @@ namespace Voyage.Web.Controllers
             string? searchTerm,
             int? categoryId,
             DestinationSorting sorting = DestinationSorting.NameAsc,
-            int currentPage = 1)
+            int currentPage = 1,
+            double? latitude = null,
+            double? longitude = null)
         {
             var model = await destinationService.GetAllAsync(
                 searchTerm,
                 categoryId,
                 currentPage,
-                sorting);
+                sorting,
+                latitude,
+                longitude);
 
             if (User.Identity?.IsAuthenticated == true)
             {

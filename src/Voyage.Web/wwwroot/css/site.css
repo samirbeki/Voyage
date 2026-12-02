@@ -3047,6 +3047,17 @@ a.review-author:focus-visible {
     }
 }
 
+.v-nearby-status {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--voyage-muted);
+}
+
+.v-card-distance {
+    color: var(--voyage-accent-dark);
+    font-weight: 600;
+}
+
 .v-theme-toggle {
     display: inline-flex;
     align-items: center;

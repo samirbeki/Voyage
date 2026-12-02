@@ -9,7 +9,9 @@ namespace Voyage.Services.Contracts
             string? searchTerm,
             int? categoryId,
             int currentPage,
-            DestinationSorting sorting);
+            DestinationSorting sorting,
+            double? latitude = null,
+            double? longitude = null);
 
         Task<DestinationDetailsViewModel?> GetDetailsAsync(int id);
 

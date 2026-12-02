@@ -10,6 +10,10 @@ namespace Voyage.Web.ViewModels.Destinations
 
         public DestinationSorting Sorting { get; set; } = DestinationSorting.NameAsc;
 
+        public double? Latitude { get; set; }
+
+        public double? Longitude { get; set; }
+
         public int CurrentPage { get; set; } = 1;
 
         public int TotalPages { get; set; }

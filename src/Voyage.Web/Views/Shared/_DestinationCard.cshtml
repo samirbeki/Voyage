@@ -29,6 +29,10 @@
         <div class="v-card-meta">
             <i class="bi bi-geo-alt"></i>
             @Model.Country
+            @if (Model.DistanceKm.HasValue)
+            {
+                <span class="v-card-distance">· @Model.DistanceKm.Value.ToString("N0") km away</span>
+            }
         </div>
 
         <div class="card-rating">

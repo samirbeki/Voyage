@@ -21,7 +21,10 @@
     }
 </div>
 
-<form method="get" asp-action="Index" class="v-filter-bar mb-4">
+<form method="get" asp-action="Index" class="v-filter-bar mb-4" data-nearby-form>
+    <input type="hidden" name="latitude" value="@Model.Latitude?.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+    <input type="hidden" name="longitude" value="@Model.Longitude?.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+
     <div class="row g-2 align-items-center">
         <div class="col-md-4">
             <input type="text"
@@ -49,6 +52,7 @@
                 <option value="NameDesc" selected="@(Model.Sorting == DestinationSorting.NameDesc)">Name Z–A</option>
                 <option value="Popular" selected="@(Model.Sorting == DestinationSorting.Popular)">Most popular</option>
                 <option value="HighestRated" selected="@(Model.Sorting == DestinationSorting.HighestRated)">Highest rated</option>
+                <option value="Nearest" selected="@(Model.Sorting == DestinationSorting.Nearest)">Nearest</option>
             </select>
         </div>
 
@@ -56,13 +60,25 @@
             <button type="submit" class="btn btn-accent flex-fill">
                 <i class="bi bi-search"></i> Search
             </button>
+            <button type="button"
+                    class="btn btn-outline-navy"
+                    data-nearby-button
+                    title="Sort by distance from your location">
+                <i class="bi bi-crosshair"></i>
+                <span class="visually-hidden">Near me</span>
+            </button>
             <a asp-action="Index" class="btn btn-outline-navy">Clear</a>
         </div>
     </div>
+    <p class="v-nearby-status" data-nearby-status role="status" hidden></p>
 </form>
 
 <p class="v-muted mb-3">
     @Model.TotalCount @(Model.TotalCount == 1 ? "destination" : "destinations") found
+    @if (Model.Sorting == DestinationSorting.Nearest)
+    {
+        <span>· sorted by distance from you</span>
+    }
 </p>
 
 @if (!Model.Destinations.Any())
@@ -96,7 +112,9 @@ else
                    asp-route-currentPage="@(Model.CurrentPage - 1)"
                    asp-route-searchTerm="@Model.SearchTerm"
                    asp-route-categoryId="@Model.CategoryId"
-                   asp-route-sorting="@Model.Sorting">
+                   asp-route-sorting="@Model.Sorting"
+                   asp-route-latitude="@Model.Latitude"
+                   asp-route-longitude="@Model.Longitude">
                     Previous
                 </a>
             </li>
@@ -109,7 +127,9 @@ else
                        asp-route-currentPage="@i"
                        asp-route-searchTerm="@Model.SearchTerm"
                        asp-route-categoryId="@Model.CategoryId"
-                       asp-route-sorting="@Model.Sorting">
+                       asp-route-sorting="@Model.Sorting"
+                   asp-route-latitude="@Model.Latitude"
+                   asp-route-longitude="@Model.Longitude">
                         @i
                     </a>
                 </li>
@@ -121,10 +141,16 @@ else
                    asp-route-currentPage="@(Model.CurrentPage + 1)"
                    asp-route-searchTerm="@Model.SearchTerm"
                    asp-route-categoryId="@Model.CategoryId"
-                   asp-route-sorting="@Model.Sorting">
+                   asp-route-sorting="@Model.Sorting"
+                   asp-route-latitude="@Model.Latitude"
+                   asp-route-longitude="@Model.Longitude">
                     Next
                 </a>
             </li>
         </ul>
     </nav>
+}
+
+@section Scripts {
+    <script src="~/js/nearby.js" asp-append-version="true"></script>
 }
