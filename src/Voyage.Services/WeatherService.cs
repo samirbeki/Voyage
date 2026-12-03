@@ -109,13 +109,20 @@ namespace Voyage.Services
 
             for (int i = 0; i < daysCount; i++)
             {
-                var description = WeatherCodes.Describe(daily.WeatherCode[i]);
+                if (daily.WeatherCode[i] is not int code ||
+                    daily.TemperatureMax[i] is not double maxTemperature ||
+                    daily.TemperatureMin[i] is not double minTemperature)
+                {
+                    continue;
+                }
+
+                var description = WeatherCodes.Describe(code);
 
                 days.Add(new WeatherDayViewModel
                 {
                     Date = DateTime.Parse(daily.Time[i], CultureInfo.InvariantCulture),
-                    MinTemperature = daily.TemperatureMin[i],
-                    MaxTemperature = daily.TemperatureMax[i],
+                    MinTemperature = minTemperature,
+                    MaxTemperature = maxTemperature,
                     Description = description.Description,
                     Icon = description.Icon
                 });
@@ -163,8 +170,8 @@ namespace Voyage.Services
 
         private sealed record DailyWeather(
             [property: JsonPropertyName("time")] List<string> Time,
-            [property: JsonPropertyName("weather_code")] List<int> WeatherCode,
-            [property: JsonPropertyName("temperature_2m_max")] List<double> TemperatureMax,
-            [property: JsonPropertyName("temperature_2m_min")] List<double> TemperatureMin);
+            [property: JsonPropertyName("weather_code")] List<int?> WeatherCode,
+            [property: JsonPropertyName("temperature_2m_max")] List<double?> TemperatureMax,
+            [property: JsonPropertyName("temperature_2m_min")] List<double?> TemperatureMin);
     }
 }

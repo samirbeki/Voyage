@@ -10,10 +10,12 @@
     --voyage-accent: #F4A259;
     --voyage-accent-dark: #E08A3C;
     --voyage-teal: #2A9D8F;
+    --voyage-accent-text: #A85A12;
+    --voyage-teal-text: #1E7368;
     --voyage-bg: #F7F8FA;
     --voyage-surface: #FFFFFF;
     --voyage-text: #1F2937;
-    --voyage-muted: #6B7280;
+    --voyage-muted: #5B616E;
     --voyage-border: #E5E7EB;
     --voyage-danger: #DC2626;
     --voyage-radius: 16px;
@@ -43,6 +45,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-wrap: break-word;
 }
 
 body > .container {
@@ -54,7 +57,7 @@ a {
 }
 
 a:hover {
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
 }
 
 h1, h2, h3, h4 {
@@ -384,7 +387,7 @@ h1, h2, h3, h4 {
 }
 
 .v-card-link:hover {
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
 }
 
 /* Whole card clickable: put .stretched-link on the main link */
@@ -408,7 +411,7 @@ h1, h2, h3, h4 {
 
 .v-badge-teal {
     background: rgba(42, 157, 143, 0.12);
-    color: var(--voyage-teal);
+    color: var(--voyage-teal-text);
 }
 
 .v-chip {
@@ -920,7 +923,7 @@ h1, h2, h3, h4 {
 }
 
 .v-auth-switch a {
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -1172,7 +1175,7 @@ h1, h2, h3, h4 {
     font-size: 0.8rem;
     font-weight: 700;
     background: var(--voyage-border);
-    color: var(--voyage-muted);
+    color: var(--voyage-text);
     border-radius: 999px;
     padding: 0.15rem 0.6rem;
 }
@@ -1220,7 +1223,7 @@ a.v-category-count {
 
 a.v-category-count:hover {
     background: rgba(244, 162, 89, 0.15);
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
 }
 
 a.v-category-count .bi-arrow-right {
@@ -2372,7 +2375,7 @@ a.review-author:focus-visible {
     padding: 0.15rem 0.6rem;
     border-radius: 999px;
     background: rgba(42, 157, 143, 0.12);
-    color: var(--voyage-teal);
+    color: var(--voyage-teal-text);
     font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
@@ -2777,7 +2780,7 @@ a.review-author:focus-visible {
 }
 
 .v-map-directions {
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
     font-weight: 600;
 }
 
@@ -2875,10 +2878,11 @@ a.review-author:focus-visible {
 
 .v-reminder-item strong {
     color: var(--voyage-text);
+    overflow-wrap: anywhere;
 }
 
 .v-reminder-link {
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -3054,7 +3058,7 @@ a.review-author:focus-visible {
 }
 
 .v-card-distance {
-    color: var(--voyage-accent-dark);
+    color: var(--voyage-accent-text);
     font-weight: 600;
 }
 
@@ -3089,6 +3093,8 @@ a.review-author:focus-visible {
     --voyage-surface: #141D2F;
     --voyage-text: #D3DCE8;
     --voyage-muted: #94A3B8;
+    --voyage-accent-text: #F4A259;
+    --voyage-teal-text: #45C4B3;
     --voyage-border: #2A3650;
     --voyage-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     --voyage-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
@@ -3236,4 +3242,9 @@ a.review-author:focus-visible {
 
 [data-bs-theme="dark"] .v-profile-avatar {
     box-shadow: 0 0 0 2px var(--voyage-border);
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+    --bs-btn-color: #F87171;
+    --bs-btn-border-color: #F87171;
 }

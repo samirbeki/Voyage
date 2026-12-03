@@ -152,6 +152,21 @@ namespace Voyage.Services.Tests
         }
 
         [Fact]
+        public async Task GetRatingSummaryAsync_HalfwayAverage_RoundsUpLikeTheDestinationCards()
+        {
+            var (rome, _) = await AddTwoDestinationsAsync();
+            var users = await AddUsersAsync(4);
+            await AddReviewAsync(users[0], rome, 5);
+            await AddReviewAsync(users[1], rome, 5);
+            await AddReviewAsync(users[2], rome, 4);
+            await AddReviewAsync(users[3], rome, 3);
+
+            var result = await service.GetRatingSummaryAsync(rome.Id);
+
+            Assert.Equal(4.3, result.Average);
+        }
+
+        [Fact]
         public async Task GetRatingSummaryAsync_NoReviews_ReturnsZero()
         {
             var (rome, _) = await AddTwoDestinationsAsync();

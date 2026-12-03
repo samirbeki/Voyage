@@ -83,7 +83,7 @@ namespace Voyage.Services
                 Count = count,
                 Average = count == 0
                     ? 0
-                    : Math.Round(await ratings.AverageAsync(r => r.Rating), 1)
+                    : Math.Round(await ratings.AverageAsync(r => r.Rating), 1, MidpointRounding.AwayFromZero)
             };
         }
 

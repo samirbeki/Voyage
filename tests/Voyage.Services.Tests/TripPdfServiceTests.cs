@@ -113,6 +113,20 @@ namespace Voyage.Services.Tests
         }
 
         [Fact]
+        public async Task CreateAsync_TextWithEmojiAndCyrillic_ReturnsPdfDocument()
+        {
+            var user = await AddUserAsync(dbContext, "maria@voyage.test");
+            var trip = await AddTripAsync(dbContext, user.Id, "🏖️ Лято в Гърция");
+            trip.Description = "Плаж, слънце и море ☀️🌊";
+            await dbContext.SaveChangesAsync();
+
+            var result = await service.CreateAsync(trip.Id, user.Id);
+
+            Assert.NotNull(result);
+            Assert.Equal("%PDF", Encoding.ASCII.GetString(result.Content, 0, 4));
+        }
+
+        [Fact]
         public async Task CreateAsync_TripOfAnotherUser_ReturnsNull()
         {
             var owner = await AddUserAsync(dbContext, "maria@voyage.test");

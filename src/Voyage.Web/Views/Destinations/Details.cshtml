@@ -16,9 +16,12 @@
 }
 
 <div class="v-cover">
-    <img src="@Model.ImageUrl"
-         alt="@Model.Name"
-         onerror="this.style.display='none'" />
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl"
+             alt="@Model.Name"
+             onerror="this.style.display='none'" />
+    }
 
     <div class="v-cover-overlay">
         <div>

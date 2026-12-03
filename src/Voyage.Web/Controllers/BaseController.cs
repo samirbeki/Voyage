@@ -16,6 +16,15 @@ namespace Voyage.Web.Controllers
             return Request.Headers.XRequestedWith == "XMLHttpRequest";
         }
 
+        protected string FirstModelError(string fallback)
+        {
+            return ModelState.Values
+                .SelectMany(entry => entry.Errors)
+                .Select(error => error.ErrorMessage)
+                .FirstOrDefault(message => !string.IsNullOrWhiteSpace(message))
+                ?? fallback;
+        }
+
         protected void ValidateMoney(string key, decimal? value, string decimalsMessage)
         {
             var rawValue = ModelState[key]?.AttemptedValue;

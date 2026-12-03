@@ -2,9 +2,12 @@
 
 <div class="v-card position-relative">
     <div class="v-card-img">
-        <img src="@Model.ImageUrl"
-             alt="@Model.Name"
-             onerror="this.style.display='none'" />
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Name"
+                 onerror="this.style.display='none'" />
+        }
 
         <span class="v-card-badge v-badge">
             <i class="bi bi-tag"></i>

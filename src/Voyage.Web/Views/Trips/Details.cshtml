@@ -11,9 +11,12 @@
 <div class="v-cover">
     <span class="v-status v-status-@Model.Status.ToString().ToLower()">@Model.Status</span>
 
-    <img src="@Model.CoverImageUrl"
-         alt="@Model.Title"
-         onerror="this.style.display='none'" />
+    @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+    {
+        <img src="@Model.CoverImageUrl"
+             alt="@Model.Title"
+             onerror="this.style.display='none'" />
+    }
 
     <div class="v-cover-overlay">
         <h1>@Model.Title</h1>
@@ -28,7 +31,7 @@
         <div class="v-cover-badges">
             <span class="v-badge">
                 <i class="bi bi-clock"></i>
-                @Model.DaysCount days
+                @Model.DaysCount @(Model.DaysCount == 1 ? "day" : "days")
             </span>
 
             <span class="v-badge v-badge-countdown v-badge-countdown-@Model.Status.ToString().ToLower()">
@@ -203,6 +206,13 @@
                     <div class="v-budget-bar-label text-danger">
                         <i class="bi bi-exclamation-circle"></i>
                         Over budget by @((-Model.RemainingBudget).ToString("0.00")) €
+                    </div>
+                }
+                else if (Model.RemainingBudget == 0)
+                {
+                    <div class="v-budget-bar-label v-budget-warning-text">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        The whole budget is used.
                     </div>
                 }
                 else if (budgetWarning)

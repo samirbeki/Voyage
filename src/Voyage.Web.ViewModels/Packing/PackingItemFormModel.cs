@@ -14,6 +14,7 @@ namespace Voyage.Web.ViewModels.Packing
             ErrorMessage = ErrorMessages.PackingItemNameLength)]
         public string Name { get; set; } = null!;
 
+        [Required(ErrorMessage = ErrorMessages.RequiredField)]
         [Range(
             PackingItemValidationConstants.QuantityMin,
             PackingItemValidationConstants.QuantityMax,

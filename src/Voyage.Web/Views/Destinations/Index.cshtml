@@ -31,11 +31,12 @@
                    name="searchTerm"
                    value="@Model.SearchTerm"
                    class="form-control"
-                   placeholder="Search by name or country..." />
+                   placeholder="Search by name or country..."
+                   aria-label="Search destinations" />
         </div>
 
         <div class="col-md-3">
-            <select name="categoryId" class="form-select">
+            <select name="categoryId" class="form-select" aria-label="Category">
                 <option value="">All categories</option>
                 @foreach (var category in Model.Categories)
                 {
@@ -47,7 +48,7 @@
         </div>
 
         <div class="col-md-2">
-            <select name="sorting" class="form-select">
+            <select name="sorting" class="form-select" aria-label="Sort by">
                 <option value="NameAsc" selected="@(Model.Sorting == DestinationSorting.NameAsc)">Name A–Z</option>
                 <option value="NameDesc" selected="@(Model.Sorting == DestinationSorting.NameDesc)">Name Z–A</option>
                 <option value="Popular" selected="@(Model.Sorting == DestinationSorting.Popular)">Most popular</option>

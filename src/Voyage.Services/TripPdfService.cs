@@ -31,6 +31,7 @@ namespace Voyage.Services
         static TripPdfService()
         {
             QuestPDF.Settings.License = LicenseType.Community;
+            QuestPDF.Settings.ThrowOnMissingTextGlyphs = false;
         }
 
         public TripPdfService(ITripService tripService, IPackingService packingService)

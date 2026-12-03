@@ -7,9 +7,12 @@
 <div class="v-cover">
     <span class="v-status v-status-@Model.Status.ToString().ToLower()">@Model.Status</span>
 
-    <img src="@Model.CoverImageUrl"
-         alt="@Model.Title"
-         onerror="this.style.display='none'" />
+    @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+    {
+        <img src="@Model.CoverImageUrl"
+             alt="@Model.Title"
+             onerror="this.style.display='none'" />
+    }
 
     <div class="v-cover-overlay">
         <h1>@Model.Title</h1>

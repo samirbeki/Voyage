@@ -48,6 +48,7 @@ namespace Voyage.Web.Extensions
             services.AddControllersWithViews(options =>
             {
                 options.ModelBinderProviders.Insert(0, new TrimmingModelBinderProvider());
+                options.ModelMetadataDetailsProviders.Add(new RequiredValueBindingMetadataProvider());
 
                 options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(
                     _ => ErrorMessages.ValueRequired);

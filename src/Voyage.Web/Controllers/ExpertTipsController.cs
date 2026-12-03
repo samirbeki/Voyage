@@ -24,7 +24,7 @@ namespace Voyage.Web.Controllers
         {
             if (!ModelState.IsValid)
             {
-                TempData[TempDataKeys.ErrorMessage] = ErrorMessages.ExpertTipCouldNotBeSaved;
+                TempData[TempDataKeys.ErrorMessage] = FirstModelError(ErrorMessages.ExpertTipCouldNotBeSaved);
 
                 return RedirectToDetails(destinationId);
             }

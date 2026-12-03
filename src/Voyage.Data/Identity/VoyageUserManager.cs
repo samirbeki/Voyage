@@ -47,6 +47,21 @@ namespace Voyage.Data.Identity
                 .Where(r => r.AuthorId == user.Id)
                 .ToListAsync();
 
+            var likes = await dbContext.ReviewLikes
+                .IgnoreQueryFilters()
+                .Where(l => l.UserId == user.Id)
+                .ToListAsync();
+
+            var comments = await dbContext.ReviewComments
+                .IgnoreQueryFilters()
+                .Where(c => c.AuthorId == user.Id)
+                .ToListAsync();
+
+            var expertTips = await dbContext.ExpertTips
+                .IgnoreQueryFilters()
+                .Where(t => t.AuthorId == user.Id)
+                .ToListAsync();
+
             var favorites = await dbContext.Favorites
                 .IgnoreQueryFilters()
                 .Where(f => f.UserId == user.Id)
@@ -60,6 +75,9 @@ namespace Voyage.Data.Identity
                 .Where(t => t.OwnerId == user.Id)
                 .ToListAsync();
 
+            dbContext.ReviewLikes.RemoveRange(likes);
+            dbContext.ReviewComments.RemoveRange(comments);
+            dbContext.ExpertTips.RemoveRange(expertTips);
             dbContext.Reviews.RemoveRange(reviews);
             dbContext.Favorites.RemoveRange(favorites);
             dbContext.PackingItems.RemoveRange(packingItems);

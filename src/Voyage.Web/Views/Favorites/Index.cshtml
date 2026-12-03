@@ -41,13 +41,15 @@ else
                 <input asp-for="Search"
                        class="form-control"
                        placeholder="Search by name or country..."
+                       aria-label="Search favorites"
                        maxlength="@SharedValidationConstants.SearchMaxLength" />
             </div>
 
             <div class="col-md-3">
                 <select asp-for="Sorting"
                         asp-items="Html.GetEnumSelectList<FavoritesSorting>()"
-                        class="form-select">
+                        class="form-select"
+                        aria-label="Sort by">
                 </select>
             </div>
 

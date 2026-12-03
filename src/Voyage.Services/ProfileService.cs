@@ -84,7 +84,7 @@ namespace Voyage.Services
                 ReviewsCount = reviews.Count,
                 AverageRating = reviews.Count == 0
                     ? 0
-                    : Math.Round(reviews.Average(r => r.Rating), 1),
+                    : Math.Round(reviews.Average(r => r.Rating), 1, MidpointRounding.AwayFromZero),
                 LikesReceived = reviews.Sum(r => r.LikesCount),
                 CountriesCount = reviews
                     .Select(r => r.Country)

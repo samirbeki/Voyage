@@ -73,6 +73,31 @@ namespace Voyage.Services.Tests
         }
 
         [Fact]
+        public async Task GetForecastAsync_DaysWithMissingValues_AreSkipped()
+        {
+            handler.Respond("geocoding-api", RomeGeocoding);
+            handler.Respond("api.open-meteo.com/v1/forecast", """
+                {
+                  "current":{"temperature_2m":4.2,"weather_code":3,"wind_speed_10m":6.1},
+                  "daily":{
+                    "time":["2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07"],
+                    "weather_code":[3,0,61,2,null],
+                    "temperature_2m_max":[7.5,8.1,null,6.4,null],
+                    "temperature_2m_min":[1.2,0.4,2.3,null,null]
+                  }
+                }
+                """);
+
+            var result = await service.GetForecastAsync("Rome", "Italy");
+
+            Assert.NotNull(result);
+            Assert.Equal(4.2, result.CurrentTemperature);
+            Assert.Equal(
+                new[] { new DateTime(2026, 12, 3), new DateTime(2026, 12, 4) },
+                result.Days.Select(d => d.Date));
+        }
+
+        [Fact]
         public async Task GetForecastAsync_AsksForTheLongestForecast()
         {
             handler.Respond("geocoding-api", RomeGeocoding);

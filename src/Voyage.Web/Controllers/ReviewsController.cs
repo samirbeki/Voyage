@@ -40,7 +40,7 @@ namespace Voyage.Web.Controllers
             if (!ModelState.IsValid)
             {
                 TempData[TempDataKeys.ErrorMessage] =
-                    ErrorMessages.ReviewCouldNotBeSaved;
+                    FirstModelError(ErrorMessages.ReviewCouldNotBeSaved);
 
                 return RedirectToDetails(destinationId);
             }

@@ -102,7 +102,6 @@ public class LoginModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
-        // Never redirect outside the site (open redirect); LocalRedirect would throw.
         if (string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl))
         {
             returnUrl = Url.Content("~/");
@@ -112,7 +111,6 @@ public class LoginModel : PageModel
 
         if (ModelState.IsValid)
         {
-            // 5 wrong passwords lock the account for 5 minutes (Identity defaults).
             var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
             if (result.Succeeded)
             {

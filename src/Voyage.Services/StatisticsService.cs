@@ -146,7 +146,7 @@ namespace Voyage.Services
 
             if (model.AverageRatingGiven.HasValue)
             {
-                model.AverageRatingGiven = Math.Round(model.AverageRatingGiven.Value, 1);
+                model.AverageRatingGiven = Math.Round(model.AverageRatingGiven.Value, 1, MidpointRounding.AwayFromZero);
             }
 
             model.FavoritesCount = await dbContext.Favorites

@@ -89,7 +89,6 @@ public class RegisterModel : PageModel
 
                 await _userManager.AddToRoleAsync(user, RoleConstants.User);
 
-                // Email confirmation is not used (RequireConfirmedAccount = false).
                 await _signInManager.SignInAsync(user, isPersistent: false);
 
                 return LocalRedirect(returnUrl);

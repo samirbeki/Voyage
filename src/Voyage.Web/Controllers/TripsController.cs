@@ -202,6 +202,11 @@ namespace Voyage.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([FromRoute] int id, TripFormViewModel model)
         {
+            if (await tripService.GetForEditAsync(id, GetUserId()) == null)
+            {
+                return NotFound();
+            }
+
             if (model.SelectedDestinationIds.Any()
                 && !await tripService.DestinationsExistAsync(
                     model.SelectedDestinationIds))
