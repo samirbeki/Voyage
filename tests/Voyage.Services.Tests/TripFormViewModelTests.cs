@@ -38,7 +38,7 @@ namespace Voyage.Services.Tests
         public void Validate_TripLongerThanTheLimit_ReturnsError()
         {
             var start = DateTime.Today.AddDays(1);
-            var model = CreateModel(start, start.AddDays(TripValidationConstants.MaxDays + 1));
+            var model = CreateModel(start, start.AddDays(TripValidationConstants.MaxDays));
 
             var error = Assert.Single(Validate(model));
             Assert.Equal(
@@ -51,7 +51,7 @@ namespace Voyage.Services.Tests
         {
             var start = DateTime.Today.AddDays(1);
 
-            Assert.Empty(Validate(CreateModel(start, start.AddDays(TripValidationConstants.MaxDays))));
+            Assert.Empty(Validate(CreateModel(start, start.AddDays(TripValidationConstants.MaxDays - 1))));
         }
 
         [Fact]

@@ -102,6 +102,8 @@ else
             <ul class="pagination justify-content-center">
                 <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
                     <a class="page-link"
+                       aria-disabled="@(Model.CurrentPage == 1 ? "true" : null)"
+                       tabindex="@(Model.CurrentPage == 1 ? "-1" : null)"
                        asp-action="Index"
                        asp-route-page="@(Model.CurrentPage - 1)"
                        asp-route-search="@Model.Search"
@@ -114,6 +116,7 @@ else
                 {
                     <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
                         <a class="page-link"
+                           aria-current="@(i == Model.CurrentPage ? "page" : null)"
                            asp-action="Index"
                            asp-route-page="@i"
                            asp-route-search="@Model.Search"
@@ -125,6 +128,8 @@ else
 
                 <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
                     <a class="page-link"
+                       aria-disabled="@(Model.CurrentPage == Model.TotalPages ? "true" : null)"
+                       tabindex="@(Model.CurrentPage == Model.TotalPages ? "-1" : null)"
                        asp-action="Index"
                        asp-route-page="@(Model.CurrentPage + 1)"
                        asp-route-search="@Model.Search"

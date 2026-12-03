@@ -24,6 +24,8 @@ else
     app.UseHsts();
 }
 
+app.UseSecurityHeaders();
+
 app.UseStatusCodePagesWithReExecute("/Home/HttpError", "?statusCode={0}");
 
 app.UseHttpsRedirection();

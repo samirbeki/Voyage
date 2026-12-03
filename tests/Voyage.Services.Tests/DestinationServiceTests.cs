@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Voyage.Common.Constants;
+using Voyage.Common.Constants.Validation;
 using Voyage.Data;
 using Voyage.Services.Tests.Infrastructure;
 using Voyage.Web.ViewModels.Destinations;
@@ -76,6 +77,18 @@ namespace Voyage.Services.Tests
 
             Assert.Equal("Paris", result.SearchTerm);
             Assert.Single(result.Destinations);
+        }
+
+        [Fact]
+        public async Task GetAllAsync_VeryLongSearchTerm_IsShortenedToTheMaximumLength()
+        {
+            var category = await AddCategoryAsync(dbContext, "Culture");
+            await AddDestinationAsync(dbContext, category.Id, "Paris", "France");
+
+            var result = await service.GetAllAsync(new string('a', 5000), null, 1, DestinationSorting.NameAsc);
+
+            Assert.Equal(SharedValidationConstants.SearchMaxLength, result.SearchTerm!.Length);
+            Assert.Empty(result.Destinations);
         }
 
         [Fact]

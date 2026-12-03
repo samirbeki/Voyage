@@ -1,8 +1,3 @@
-/* =========================================================
-   VOYAGE – design system
-   Navy + white, one warm accent, rounded cards, soft shadows
-   ========================================================= */
-
 :root {
     --voyage-navy: #0B1F3A;
     --voyage-navy-soft: #1C3557;
@@ -25,8 +20,6 @@
     --voyage-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --voyage-font-display: "Playfair Display", Georgia, serif;
 }
-
-/* ---------- Base ---------- */
 
 html {
     font-size: 15px;
@@ -78,8 +71,6 @@ h1, h2, h3, h4 {
     box-shadow: 0 0 0 0.2rem rgba(244, 162, 89, 0.35);
 }
 
-/* ---------- Buttons ---------- */
-
 .btn {
     border-radius: var(--voyage-radius-sm);
     font-weight: 600;
@@ -120,8 +111,6 @@ h1, h2, h3, h4 {
     color: #fff;
 }
 
-/* ---------- Navbar ---------- */
-
 .v-navbar {
     background: var(--voyage-navy);
     padding: 0.85rem 0;
@@ -161,8 +150,6 @@ h1, h2, h3, h4 {
     background: rgba(255, 255, 255, 0.12);
     box-shadow: inset 0 -2px 0 var(--voyage-accent);
 }
-
-/* ---------- Hero (landing) ---------- */
 
 .v-hero {
     background:
@@ -209,8 +196,6 @@ h1, h2, h3, h4 {
     margin-bottom: 2rem;
 }
 
-/* ---------- Page header (inner pages) ---------- */
-
 .v-page-header {
     display: flex;
     flex-wrap: wrap;
@@ -230,8 +215,6 @@ h1, h2, h3, h4 {
     color: var(--voyage-muted);
     margin: 0.35rem 0 0;
 }
-
-/* ---------- Sections & features ---------- */
 
 .v-section {
     padding: 1rem 0 3rem;
@@ -304,8 +287,6 @@ h1, h2, h3, h4 {
     color: rgba(255, 255, 255, 0.75);
     margin: 0;
 }
-
-/* ---------- Cards (destinations, trips) ---------- */
 
 .v-card {
     background: var(--voyage-surface);
@@ -390,12 +371,9 @@ h1, h2, h3, h4 {
     color: var(--voyage-accent-text);
 }
 
-/* Whole card clickable: put .stretched-link on the main link */
 .v-card .stretched-link::after {
     border-radius: var(--voyage-radius);
 }
-
-/* ---------- Badges & chips ---------- */
 
 .v-badge {
     display: inline-flex;
@@ -429,8 +407,6 @@ h1, h2, h3, h4 {
 .v-chip .bi {
     color: var(--voyage-accent-dark);
 }
-
-/* ---------- Details page ---------- */
 
 .v-cover {
     position: relative;
@@ -493,9 +469,6 @@ h1, h2, h3, h4 {
     margin-bottom: 0;
 }
 
-
-/* ---------- Timeline (activities by day) ---------- */
-
 .v-timeline {
     list-style: none;
     padding: 0;
@@ -544,8 +517,6 @@ h1, h2, h3, h4 {
     margin: 0.15rem 0;
 }
 
-/* ---------- Forms ---------- */
-
 .v-form-card {
     background: var(--voyage-surface);
     border-radius: var(--voyage-radius);
@@ -593,8 +564,6 @@ h1, h2, h3, h4 {
     padding-left: 1.1rem;
 }
 
-/* ---------- Delete confirmation ---------- */
-
 .v-danger-card {
     background: var(--voyage-surface);
     border-radius: var(--voyage-radius);
@@ -610,8 +579,6 @@ h1, h2, h3, h4 {
     font-size: 2.6rem;
     color: var(--voyage-danger);
 }
-
-/* ---------- Empty state ---------- */
 
 .v-empty {
     background: var(--voyage-surface);
@@ -630,16 +597,12 @@ h1, h2, h3, h4 {
     margin: 1rem 0 0.5rem;
 }
 
-/* ---------- Alerts ---------- */
-
 .v-alert-success {
     background: rgba(42, 157, 143, 0.12);
     color: #1d6f65;
     border: none;
     border-radius: var(--voyage-radius-sm);
 }
-
-/* ---------- Pagination (Advanced) ---------- */
 
 .pagination {
     flex-wrap: wrap;
@@ -658,8 +621,6 @@ h1, h2, h3, h4 {
     background: var(--voyage-navy);
     color: #fff;
 }
-
-/* ---------- Footer ---------- */
 
 .v-footer {
     background: var(--voyage-navy);
@@ -690,8 +651,6 @@ h1, h2, h3, h4 {
     color: var(--voyage-accent);
 }
 
-/* ---------- Small screens ---------- */
-
 @media (max-width: 575.98px) {
     .v-hero { padding: 4rem 0 3.5rem; }
     .v-form-card, .v-danger-card, .v-panel { padding: 1.5rem; }
@@ -699,7 +658,6 @@ h1, h2, h3, h4 {
     .v-cover { aspect-ratio: 4 / 3; }
 }
 
-/* ---------- Checkbox grid (trip destinations) ---------- */
 .v-check-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -751,8 +709,6 @@ h1, h2, h3, h4 {
     font-size: .8rem;
     color: #6b7280;
 }
-
-/* ---------- Categories ---------- */
 
 .v-category-card {
     background: var(--voyage-surface);
@@ -848,8 +804,6 @@ h1, h2, h3, h4 {
     border-color: var(--voyage-danger);
     color: #fff;
 }
-
-/* ---------- Auth (Login / Register) ---------- */
 
 .v-auth {
     display: flex;
@@ -952,8 +906,6 @@ h1, h2, h3, h4 {
     color: var(--voyage-muted);
 }
 
-/* ---------- Status message ---------- */
-
 .v-alert {
     display: flex;
     align-items: center;
@@ -979,8 +931,6 @@ h1, h2, h3, h4 {
     transform: translateY(-50%);
     padding: 0.75rem;
 }
-
-/* ---------- Error pages (404 / 500) ---------- */
 
 .v-error {
     position: relative;
@@ -1041,8 +991,6 @@ h1, h2, h3, h4 {
     margin-bottom: 2rem;
 }
 
-/* ---------- Filter bar ---------- */
-
 .v-filter-bar {
     background: var(--voyage-surface);
     border-radius: var(--voyage-radius);
@@ -1062,8 +1010,6 @@ h1, h2, h3, h4 {
     justify-content: center;
     gap: 0.35rem;
 }
-
-/* ---------- Home stats ---------- */
 
 .v-stats {
     display: grid;
@@ -1113,8 +1059,6 @@ h1, h2, h3, h4 {
         padding-top: 1rem;
     }
 }
-
-/* ---------- Trip status ---------- */
 
 .v-status {
     position: absolute;
@@ -1188,8 +1132,6 @@ h1, h2, h3, h4 {
     filter: grayscale(35%);
 }
 
-/* ---------- About page ---------- */
-
 .v-about-list {
     list-style: none;
     padding: 0;
@@ -1209,8 +1151,6 @@ h1, h2, h3, h4 {
     color: var(--voyage-teal);
     font-size: 1.15rem;
 }
-
-/* ---------- Category link to destinations ---------- */
 
 a.v-category-count {
     text-decoration: none;
@@ -1234,8 +1174,6 @@ a.v-category-count .bi-arrow-right {
 a.v-category-count:hover .bi-arrow-right {
     transform: translateX(3px);
 }
-
-/* ---------- Trip countdown ---------- */
 
 .v-cover-badges {
     display: flex;
@@ -1265,8 +1203,6 @@ a.v-category-count:hover .bi-arrow-right {
     color: var(--voyage-muted);
     box-shadow: none;
 }
-
-/* ---------- Primary action (Plan a trip here) ---------- */
 
 .v-actions {
     display: grid;
@@ -1308,8 +1244,6 @@ a.v-category-count:hover .bi-arrow-right {
     display: inline-block;
     transition: transform 0.2s;
 }
-
-/* ---------- Account pages (Identity) ---------- */
 
 .v-main > h1 {
     font-family: var(--voyage-font-display);
@@ -1363,8 +1297,6 @@ a.v-category-count:hover .bi-arrow-right {
 .form-floating > .form-control::placeholder {
     color: transparent;
 }
-
-/* ---------- Admin area ---------- */
 
 .v-admin-card {
     display: flex;
@@ -1474,8 +1406,6 @@ a.v-category-count:hover .bi-arrow-right {
     white-space: nowrap;
 }
 
-/* ---------- Admin tables: actions on one line, icons only on phones ---------- */
-
 .table-responsive > .table td:last-child,
 .table-responsive > .table .btn-sm {
     white-space: nowrap;
@@ -1491,8 +1421,6 @@ a.v-category-count:hover .bi-arrow-right {
         font-size: .95rem;
     }
 }
-
-/* ---------- Manage account (Identity) ---------- */
 
 .v-main > h1 + div > hr {
     display: none;
@@ -1535,8 +1463,6 @@ a.v-category-count:hover .bi-arrow-right {
         min-width: 0;
     }
 }
-
-/* ---------- Expenses (Trip details) ---------- */
 
 .v-expense-list {
     list-style: none;
@@ -1596,8 +1522,6 @@ a.v-category-count:hover .bi-arrow-right {
     white-space: nowrap;
     margin-right: 0.5rem;
 }
-
-/* ---------- Expense chart (Trip details) ---------- */
 
 .v-expense-chart {
     display: flex;
@@ -1725,8 +1649,6 @@ a.v-category-count:hover .bi-arrow-right {
     }
 }
 
-/* ---------- User statistics ---------- */
-
 .v-stat-card {
     display: flex;
     flex-direction: column;
@@ -1812,8 +1734,6 @@ a.v-category-count:hover .bi-arrow-right {
     overflow-wrap: anywhere;
 }
 
-/* ---------- Shared trip ---------- */
-
 .v-shared-note {
     display: flex;
     align-items: center;
@@ -1829,8 +1749,6 @@ a.v-category-count:hover .bi-arrow-right {
     font-size: 1.2rem;
     color: var(--voyage-teal);
 }
-
-/* ---------- Weather (Destination details) ---------- */
 
 .v-weather-now {
     display: flex;
@@ -2003,8 +1921,6 @@ a.v-category-count:hover .bi-arrow-right {
     color: var(--voyage-muted);
 }
 
-/* ---------- Budget / progress bar (also used by Packing progress) ---------- */
-
 .v-budget-bar {
     height: 10px;
     background: var(--voyage-border);
@@ -2054,10 +1970,6 @@ a.v-category-count:hover .bi-arrow-right {
     }
 }
 
-/* =========================================================
-   Shared pieces
-   ========================================================= */
-
 .v-panel-narrow {
     max-width: 640px;
 }
@@ -2082,8 +1994,6 @@ a.v-category-count:hover .bi-arrow-right {
 .v-alert-danger .bi {
     color: var(--voyage-danger);
 }
-
-/* ---------- Favorites (heart button) ---------- */
 
 .v-card-favorite {
     position: absolute;
@@ -2173,8 +2083,6 @@ a.v-category-count:hover .bi-arrow-right {
     border-radius: var(--voyage-radius-sm);
     box-shadow: var(--voyage-shadow-hover);
 }
-
-/* ---------- Reviews ---------- */
 
 .reviews-heading {
     display: flex;
@@ -2616,8 +2524,6 @@ a.review-author:focus-visible {
     white-space: nowrap;
 }
 
-/* ---------- Packing list ---------- */
-
 .packing-progress-bar {
     height: 10px;
     border-radius: 999px;
@@ -2733,13 +2639,9 @@ a.review-author:focus-visible {
     margin: 0;
 }
 
-/* ---------- Admin thumbnails / tables ---------- */
-
 .v-admin-table-wrap .v-admin-table {
     margin-bottom: 0;
 }
-
-/* ---------- Account: personal data ---------- */
 
 #download-data,
 #download-data + p {
@@ -2747,8 +2649,6 @@ a.review-author:focus-visible {
     margin: 0 0.5rem 0.75rem 0;
     vertical-align: top;
 }
-
-/* ---------- Destination map ---------- */
 
 .v-map-panel {
     margin-top: 1.5rem;
@@ -2815,8 +2715,6 @@ a.review-author:focus-visible {
         height: 280px;
     }
 }
-
-/* ---------- Packing reminder ---------- */
 
 .v-reminder {
     display: flex;
@@ -2911,8 +2809,6 @@ a.review-author:focus-visible {
     font-size: 0.9rem;
     font-weight: 600;
 }
-
-/* ---------- Trip weather ---------- */
 
 .v-trip-stack {
     display: flex;

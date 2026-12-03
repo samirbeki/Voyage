@@ -46,6 +46,9 @@ namespace Voyage.Web.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Add(DestinationFormViewModel model)
         {
+            ValidateCoordinateFormat(nameof(model.Latitude));
+            ValidateCoordinateFormat(nameof(model.Longitude));
+
             if (model.CategoryId > 0 &&
                 !await destinationService.CategoryExistsAsync(model.CategoryId))
             {
@@ -98,6 +101,9 @@ namespace Voyage.Web.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, DestinationFormViewModel model)
         {
+            ValidateCoordinateFormat(nameof(model.Latitude));
+            ValidateCoordinateFormat(nameof(model.Longitude));
+
             if (model.CategoryId > 0 &&
                 !await destinationService.CategoryExistsAsync(model.CategoryId))
             {
@@ -165,6 +171,17 @@ namespace Voyage.Web.Areas.Admin.Controllers
             TempData[TempDataKeys.SuccessMessage] = SuccessMessages.DestinationDeleted;
 
             return RedirectToAction(nameof(Index));
+        }
+
+        private void ValidateCoordinateFormat(string key)
+        {
+            var entry = ModelState[key];
+
+            if (entry?.AttemptedValue?.Contains(',') == true)
+            {
+                entry.Errors.Clear();
+                ModelState.AddModelError(key, ErrorMessages.CoordinateFormat);
+            }
         }
     }
 }

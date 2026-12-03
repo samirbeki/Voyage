@@ -65,7 +65,7 @@ namespace Voyage.Web.ViewModels.Trips
                     new[] { nameof(EndDate) });
             }
 
-            if ((EndDate - StartDate).TotalDays > TripValidationConstants.MaxDays)
+            if ((EndDate.Date - StartDate.Date).TotalDays + 1 > TripValidationConstants.MaxDays)
             {
                 yield return new ValidationResult(
                     string.Format(ErrorMessages.TripTooLong, TripValidationConstants.MaxDays),

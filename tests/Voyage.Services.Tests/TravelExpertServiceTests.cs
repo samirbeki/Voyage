@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Voyage.Common.Constants;
+using Voyage.Common.Constants.Validation;
 using Voyage.Data;
 using Voyage.Data.Seeding;
 using Voyage.Services.Tests.Infrastructure;
@@ -137,6 +138,17 @@ namespace Voyage.Services.Tests
 
             var result = await service.GetUsersAsync("nobody");
 
+            Assert.Empty(result.Users);
+        }
+
+        [Fact]
+        public async Task GetUsersAsync_VeryLongSearch_IsShortenedToTheMaximumLength()
+        {
+            await CreateUserAsync("maria@voyage.test", RoleConstants.User);
+
+            var result = await service.GetUsersAsync(new string('m', 5000));
+
+            Assert.Equal(SharedValidationConstants.SearchMaxLength, result.Search!.Length);
             Assert.Empty(result.Users);
         }
 

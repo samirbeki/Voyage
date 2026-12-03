@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Voyage.Common.Constants;
+using Voyage.Common.Constants.Validation;
 using Voyage.Common.Utilities;
 using Voyage.Data;
 using Voyage.Services.Contracts;
@@ -26,6 +27,11 @@ namespace Voyage.Services
             var adminRoleId = await GetRoleIdAsync(RoleConstants.Administrator);
             var expertRoleId = await GetRoleIdAsync(RoleConstants.TravelExpert);
             var term = TextNormalizer.SingleLine(search);
+
+            if (term.Length > SharedValidationConstants.SearchMaxLength)
+            {
+                term = term[..SharedValidationConstants.SearchMaxLength];
+            }
 
             var query = dbContext.Users
                 .AsNoTracking()

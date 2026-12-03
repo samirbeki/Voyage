@@ -13,5 +13,19 @@ namespace Voyage.Web.Extensions
 
             await new ApplicationDbContextSeeder().SeedAsync(dbContext, scope.ServiceProvider);
         }
+
+        public static IApplicationBuilder UseSecurityHeaders(this IApplicationBuilder app)
+        {
+            return app.Use(async (context, next) =>
+            {
+                var headers = context.Response.Headers;
+
+                headers["X-Content-Type-Options"] = "nosniff";
+                headers["X-Frame-Options"] = "SAMEORIGIN";
+                headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+
+                await next();
+            });
+        }
     }
 }

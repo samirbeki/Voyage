@@ -47,6 +47,11 @@ namespace Voyage.Services
             {
                 searchTerm = searchTerm.Trim();
 
+                if (searchTerm.Length > SharedValidationConstants.SearchMaxLength)
+                {
+                    searchTerm = searchTerm[..SharedValidationConstants.SearchMaxLength];
+                }
+
                 query = query.Where(d =>
                     d.Name.Contains(searchTerm) ||
                     d.Country.Contains(searchTerm));

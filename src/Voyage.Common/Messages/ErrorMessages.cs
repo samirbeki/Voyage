@@ -35,6 +35,9 @@
         public const string CoordinatesIncomplete =
             "Enter both latitude and longitude, or leave both empty.";
 
+        public const string CoordinateFormat =
+            "Use a dot for decimals, e.g. 42.6977.";
+
         public const string DecimalFormat =
             "Use a dot for decimals, e.g. 12.50.";
 
