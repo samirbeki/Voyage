@@ -36,6 +36,8 @@ online hosting.
 - [Demo Accounts](#demo-accounts)
 - [Seed Data](#seed-data)
 - [Architecture](#architecture)
+- [Services](#services)
+- [Design Decisions](#design-decisions)
 - [Project Structure](#project-structure)
 - [Database](#database)
 - [Validation Rules](#validation-rules)
@@ -347,6 +349,65 @@ controller decides which message to show.
 
 All services are registered with dependency injection in `ServiceCollectionExtensions`, so `Program.cs`
 stays short and only describes the order of the middleware.
+
+## Services
+
+All business logic is in the `Voyage.Services` project. Every service has an interface in `Contracts/`,
+and the controllers work only with the interfaces.
+
+| Service | What it does |
+|---|---|
+| `CategoryService` | List, add, edit and delete categories; checks for duplicate names and for active destinations before delete |
+| `DestinationService` | Search, filter, sort (also by distance) and page destinations; details page; add, edit and soft delete |
+| `TripService` | My Trips, create, edit and delete trips; trip status, countdown and budget data for the details page |
+| `ExpenseService` | Add, edit and delete expenses; checks that the date is inside the trip dates |
+| `PackingService` | Packing list, packed / not packed, "Add essentials", "Unpack all" and packing reminders |
+| `TripTemplateService` | "Plan a trip like this": prepares a new trip form from an existing or shared trip and copies the packing list |
+| `TripSharingService` | Creates, renews and stops read-only share links and loads the shared trip |
+| `TripPdfService` | Builds the PDF file of a trip with QuestPDF |
+| `TripWeatherService` | Weather forecast for every destination of a trip, only for the days of the trip |
+| `WeatherService` | Calls Open-Meteo (geocoding and forecast) and caches the answer for one hour |
+| `ReviewService` | Reviews and average rating of a destination; edit and delete own reviews; moderation (hide, show, delete) |
+| `ReviewLikeService` | Like and unlike a review (not your own) |
+| `ReviewCommentService` | Add, edit and delete comments on reviews |
+| `ExpertTipService` | Expert tips: add, edit and delete by the expert, delete by a moderator |
+| `FavoriteService` | Add and remove favorites, the limit of 100, My Favorites page with search and sorting |
+| `TravelExpertService` | Search users and give or remove the Travel Expert role |
+| `ProfileService` | Public profile of a user with reviews, likes received and tips |
+| `StatisticsService` | My Statistics page |
+| `HomeService` | Site statistics and popular destinations for the Home page |
+
+`ReviewActivityNotifier` and `DestinationHub` send the SignalR messages for likes and comments (see
+[SignalR](#real-time-updates-with-signalr)).
+
+## Design Decisions
+
+- **Thin controllers, logic in services.** Controllers only check the model state, call a service and
+  choose a view or a message. Because the logic is in a separate project, it can be tested without
+  starting the web application.
+- **View models instead of entities.** Views and forms never get the entities directly. A form model has
+  only the fields the user is allowed to change, so extra fields sent in the request are ignored.
+- **The owner check is part of the query.** Every service method for trips, expenses and packing items
+  takes the id of the logged-in user and filters by it. If the trip belongs to someone else, the method
+  returns `null` and the user gets 404, so it is not even visible that the trip exists.
+- **Result types for expected situations.** Things like "the limit is reached", "this item is already
+  on the list" or "you cannot like your own review" are normal cases, not errors. The services return a
+  small result (for example `FavoriteResult` or `PackingResult`) and the controller shows the right
+  message. Exceptions are left for real errors.
+- **Soft delete with global query filters.** Destinations, reviews and comments are marked as deleted
+  instead of being removed. Old trips that include a deleted destination still open correctly, and the
+  filters make sure deleted rows never appear anywhere on the site.
+- **Two protections against duplicates.** A double click can send the same request twice. The services
+  take an SQL Server application lock before they add a favorite or a packing item, and the unique
+  indexes in the database stop anything that still gets through.
+- **Seed data that does not get old.** Trip dates are calculated from the day the data is seeded, so a
+  new database always has upcoming, ongoing and completed trips. The seeders add only what is missing,
+  so they are safe to run on every start.
+- **External services must not break the page.** The weather is cached for one hour and loaded
+  separately. If Open-Meteo does not answer, only the weather block is hidden.
+- **Deleting an account deletes the user's data.** Most relations use `Restrict` so nothing is deleted by
+  accident. Because of this, a custom `VoyageUserManager` removes the user's trips, reviews, comments,
+  likes, tips and favorites in one transaction before the account itself.
 
 ## Project Structure
 
